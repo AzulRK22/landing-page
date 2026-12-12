@@ -504,7 +504,7 @@
 }
 
 .reader-toc nav a span {
-  color: var(--cc-subtle);
+  color: var(--cc-muted);
   font-variant-numeric: tabular-nums;
 }
 

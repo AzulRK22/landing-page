@@ -149,6 +149,9 @@
   padding: 1.5rem;
   background: #050505;
 }
+.project-card-v2 img.closecut-card-preview {
+  object-position: center top;
+}
 .project-card-body {
   padding: 1.5rem;
   flex: 1;
@@ -202,15 +205,15 @@
   color: var(--cream);
 }
 .project-link.demo {
-  background: var(--accent);
-  color: var(--surface-0);
+  background: var(--accent-dark);
+  color: #fff;
   padding: 0.5rem 1rem;
   border-radius: var(--r-md);
   font-weight: 600;
 }
 .project-link.demo:hover {
-  background: var(--accent-hover);
-  color: var(--surface-0);
+  background: var(--accent-dark);
+  color: #fff;
   gap: 0.35rem;
 }
 .project-links-closecut {
@@ -604,7 +607,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--accent);
+  background: var(--accent-dark);
   color: #fff !important;
   padding: 0.75rem 1.6rem;
   border-radius: var(--r-pill);

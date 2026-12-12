@@ -8,21 +8,21 @@
     <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#111009" />
     <meta name="description"
-        content="Product engineering work by Azul Grisel Ramirez Kuri, led by CloseCut: created and shipped for iOS, with Android in progress." />
+        content="Explore Azul Grisel Ramirez Kuri’s CloseCut case study: product design, local-first iOS engineering, private sharing, and App Store delivery." />
     <link rel="canonical" href="https://www.azulrk.com/projects.html" />
 
     <meta property="og:site_name" content="AzulRK" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Projects — Azul Grisel Ramirez Kuri" />
     <meta property="og:description"
-        content="Product engineering work by Azul Grisel Ramirez Kuri, led by CloseCut: created and shipped for iOS, with Android in progress." />
+        content="Explore Azul Grisel Ramirez Kuri’s CloseCut case study: product design, local-first iOS engineering, private sharing, and App Store delivery." />
     <meta property="og:url" content="https://www.azulrk.com/projects.html" />
     <meta property="og:image" content="https://www.azulrk.com/closecut/assets/social/closecut-og.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Projects — Azul Grisel Ramirez Kuri" />
     <meta name="twitter:description"
-        content="Product engineering work by Azul Grisel Ramirez Kuri, led by CloseCut: created and shipped for iOS, with Android in progress." />
+        content="Explore Azul Grisel Ramirez Kuri’s CloseCut case study: product design, local-first iOS engineering, private sharing, and App Store delivery." />
     <meta name="twitter:image" content="https://www.azulrk.com/closecut/assets/social/closecut-og.png" />
 
     <link rel="stylesheet" href="assets/css/base.css" />
@@ -44,7 +44,7 @@
     <div id="wrapper" class="fade-in">
         <div class="site-chrome">
             <header id="header" role="banner">
-                <a href="index.html" class="logo" aria-label="Home">Azul RK</a>
+                <a href="index.html" class="logo" aria-label="Azul RK home">Azul RK</a>
                 <button class="nav-toggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
                     <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
@@ -84,18 +84,135 @@
                     problem, my contribution, the implementation, and the evidence available.
                 </p>
                 <p class="projects-flagship">
-                    <strong>Current flagship:</strong> I created, engineered, and shipped CloseCut 1.4 to the App Store
-                    and am extending the product to Android. <a href="#upcoming-projects">View the case study</a>.
+                    <strong>Current flagship:</strong> I build and maintain CloseCut, an independent iOS app available on the App Store. <a href="#upcoming-projects" data-portfolio-event="case_study_click" data-analytics-location="projects-intro">View the case study</a>.
                 </p>
 
-                <div class="project-filters">
-                    <button class="filter-btn active" data-filter="all">All projects</button>
-                    <button class="filter-btn" data-filter="hackathon">Award-winning</button>
-                    <button class="filter-btn" data-filter="ai">AI Products</button>
-                    <button class="filter-btn" data-filter="mobile">Mobile</button>
-                    <button class="filter-btn" data-filter="enterprise">Frontend Systems</button>
-                </div>
             </div>
+
+            <section id="upcoming-projects">
+                <span class="section-label">Independent product · Native iOS</span>
+
+                <div class="upcoming-header">
+                    <div>
+                        <h2 class="section-title upcoming-title">CloseCut: Movie Journal</h2>
+                        <p class="upcoming-intro">
+                            A rating captures a verdict, not why a film mattered or who you watched it with. I built
+                            CloseCut to preserve that context privately. I own the product from defining the experience
+                            and building the native app to testing, operating, and releasing it.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="upcoming-visual-panel reveal" aria-label="CloseCut iOS product preview">
+                    <div class="closecut-icon-glow"></div>
+                    <img class="closecut-app-icon" src="images/CloseCut/final icon closecut.webp" alt="CloseCut app icon"
+                        loading="lazy" />
+                    <div class="upcoming-visual-copy">
+                        <p>CloseCut</p>
+                        <span>SwiftUI · SwiftData · Firebase · Product Design</span>
+                    </div>
+                </div>
+
+                <p class="upcoming-lead reveal">
+                    Quick Add is deliberately lighter than the full Journal editor: save a title and an approximate
+                    date while you remember them, then add the mood or the story later. QuickPick gives that
+                    personal history a second use by explaining why a title might fit your next watch.
+                </p>
+
+                <div class="links-row closecut-cta-row">
+                    <a href="closecut/" class="link-btn closecut-cta-primary" data-portfolio-event="closecut_visit"
+                        data-analytics-location="projects-closecut">View product site →</a>
+                    <a href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" class="link-btn closecut-cta-secondary" target="_blank"
+                        rel="noopener noreferrer" data-portfolio-event="app_store_click"
+                        data-analytics-location="projects-closecut">View on App Store</a>
+                </div>
+
+                <div class="closecut-case-grid reveal">
+                    <article>
+                        <h3>Product and experience</h3>
+                        <p>I used shared SwiftUI components and semantic tokens to keep capture, title browsing, and
+                            planning consistent. The app supports English, Mexican
+                            Spanish, and Brazilian Portuguese, including locale-aware dates and numbers.</p>
+                    </article>
+                    <article>
+                        <h3>Architecture and craft</h3>
+                        <p>A journal entry needs to save even when the network cannot respond. Repositories write
+                            supported changes to SwiftData first, then queue eligible actions for Firestore sync.
+                            This keeps capture independent of connectivity without implying every feature works offline.</p>
+                    </article>
+                    <article>
+                        <h3>Private sharing and authorization</h3>
+                        <p>A Circle is not a window into someone’s Journal. Firebase Authentication identifies the
+                            account; access to supported Circle features is scoped to active membership and sharing choices.</p>
+                    </article>
+                </div>
+
+                <section class="closecut-visual-review reveal" aria-labelledby="closecut-visual-title">
+                    <h3 id="closecut-visual-title">Inside CloseCut</h3>
+                    <div class="closecut-product-gallery">
+                        <figure><img src="closecut/assets/screenshots/journal-hero.webp" alt="CloseCut Journal" loading="lazy" decoding="async" /><figcaption>Journal · recent watches and quick capture</figcaption></figure>
+                        <figure><img src="closecut/assets/screenshots/entry-detail.webp" alt="CloseCut memory detail" loading="lazy" decoding="async" /><figcaption>Memory Detail · watch context</figcaption></figure>
+                        <figure><img src="closecut/assets/screenshots/library.webp" alt="CloseCut movie and series library" loading="lazy" decoding="async" /><figcaption>Library · browse past watches</figcaption></figure>
+                    </div>
+                </section>
+
+                <div class="upcoming-timeline" aria-label="CloseCut development timeline">
+                    <article class="timeline-step reveal">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <span class="timeline-step-tag">Foundation</span>
+                        <h3>Product definition</h3>
+                        <p>
+                            Defined a private, mood-aware way to remember what someone watched, when they watched it,
+                            and why it mattered—without turning the product into a public ratings feed.
+                        </p>
+                    </article>
+
+                    <article class="timeline-step reveal">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <span class="timeline-step-tag">Design</span>
+                        <h3>UX and product system</h3>
+                        <p>
+                            Designed onboarding, Quick Add, detailed memories, personal history, QuickPick, settings,
+                            and explicit Circle sharing across accessible, localized flows.
+                        </p>
+                    </article>
+
+                    <article class="timeline-step reveal">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <span class="timeline-step-tag">Engineering</span>
+                        <h3>Native iOS implementation</h3>
+                        <p>
+                            Built the app with SwiftUI, SwiftData, Firebase authentication, supported synchronization,
+                            local-first persistence, validation, and testable domain logic.
+                        </p>
+                    </article>
+
+                    <article class="timeline-step reveal">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <span class="timeline-step-tag">Validation</span>
+                        <h3>TestFlight and release hardening</h3>
+                        <p>
+                            I use automated tests for sync and authorization, and signed TestFlight builds for production
+                            checks.
+                        </p>
+                    </article>
+
+                    <article class="timeline-step current reveal" aria-current="step">
+                        <span class="timeline-marker" aria-hidden="true"></span>
+                        <span class="timeline-step-tag">Live &amp; evolving</span>
+                        <h3>CloseCut is available on the App Store</h3>
+                        <p>The App Store listing shows the current public release.</p>
+                    </article>
+                </div>
+            </section>
+
+                <div class="project-filters" role="group" aria-label="Filter additional projects" hidden>
+                    <button class="filter-btn active" data-filter="all" aria-pressed="true">All projects</button>
+                    <button class="filter-btn" data-filter="hackathon" aria-pressed="false">Award-winning</button>
+                    <button class="filter-btn" data-filter="ai" aria-pressed="false">AI Products</button>
+                    <button class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+                    <button class="filter-btn" data-filter="enterprise" aria-pressed="false">Frontend Systems</button>
+                </div>
 
             <section class="project-section reveal" id="HoneyRoute" data-category="hackathon ai">
                 <div class="project-header">
@@ -441,7 +558,7 @@
                     <div class="metric"><strong>10-stage journey</strong> from onboarding to loyalty flow</div>
                     <div class="metric"><strong>Recommendation logic</strong> with profile-based confidence scoring
                     </div>
-                    <div class="metric"><strong>Retention-ready UX</strong> with email capture, local persistence, and
+                    <div class="metric"><strong>Post-selection experience</strong> with email capture, local persistence, and
                         feedback loops</div>
                 </div>
 
@@ -657,7 +774,7 @@
                     <div class="metric"><strong>Full CRUD</strong> product and stock management</div>
                     <div class="metric"><strong>AI-assisted analysis</strong> for product photos and recipe generation
                     </div>
-                    <div class="metric"><strong>Modern stack</strong> with Next.js, Supabase Storage, and OpenAI APIs
+                    <div class="metric"><strong>Photo workflow</strong> backed by Supabase Storage and OpenAI APIs
                     </div>
                 </div>
 
@@ -758,136 +875,6 @@
                 </div>
             </section>
 
-            <section id="upcoming-projects">
-                <span class="section-label">Flagship product · iOS shipped · Android in progress</span>
-
-                <div class="upcoming-header">
-                    <div>
-                        <h2 class="section-title upcoming-title">CloseCut — Created, engineered, and shipped</h2>
-                        <p class="upcoming-intro">
-                            CloseCut is a private, local-first movie and series Journal built on one idea: what stayed
-                            with you matters more than a score. I took it from product definition and UX through native
-                            implementation, beta validation, production debugging, and App Store release. I am now
-                            extending the product to Android.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="upcoming-visual-panel reveal" aria-label="CloseCut iOS product preview">
-                    <div class="closecut-icon-glow"></div>
-                    <img class="closecut-app-icon" src="images/CloseCut/final icon closecut.webp" alt="CloseCut app icon"
-                        loading="lazy" />
-                    <div class="upcoming-visual-copy">
-                        <p>CloseCut</p>
-                        <span>SwiftUI · SwiftData · Firebase · Product Design · Android in progress</span>
-                    </div>
-                </div>
-
-                <p class="upcoming-lead reveal">
-                    The product keeps personal memories private by default, supports fast past-watch capture with
-                    Quick Add, uses Journal context to make QuickPick decisions easier, and brings in lightweight
-                    Circle context only when someone explicitly chooses to share.
-                </p>
-
-                <div class="links-row closecut-cta-row">
-                    <a href="closecut/" class="link-btn closecut-cta-primary" data-portfolio-event="closecut_visit"
-                        data-analytics-location="projects-closecut">View product site →</a>
-                    <a href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" class="link-btn closecut-cta-secondary" target="_blank"
-                        rel="noopener noreferrer" data-portfolio-event="app_store_click"
-                        data-analytics-location="projects-closecut">View on App Store</a>
-                </div>
-
-                <div class="closecut-case-grid reveal">
-                    <article>
-                        <h3>Product and experience</h3>
-                        <p>“More than ratings” became a private-by-default memory system spanning Journal entries,
-                            Quick Add, Want to Watch, QuickPick, and intentionally lightweight Circles.</p>
-                    </article>
-                    <article>
-                        <h3>Architecture and craft</h3>
-                        <p>I built the native experience with SwiftUI, SwiftData, local-first persistence, and
-                            supported Firebase synchronization, while covering privacy, accessibility, localization,
-                            testable domain logic, and release engineering.</p>
-                    </article>
-                    <article>
-                        <h3>Production debugging</h3>
-                        <p>Shortly before release, a TestFlight-only watchdog crash appeared in the full Journal flow.
-                            I traced it through iOS crash logs to SwiftUI layout and focus invalidation, stabilized the
-                            flow, and validated the fix on physical devices before submitting a new build.</p>
-                    </article>
-                </div>
-
-                <div class="closecut-product-gallery reveal" aria-label="CloseCut production screens">
-                    <figure>
-                        <img src="closecut/assets/screenshots/journal-hero-mobile.webp"
-                            alt="CloseCut Journal showing recent private viewing memories" loading="lazy" />
-                        <figcaption>Private Journal and personal history</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="closecut/assets/screenshots/quick-add-mobile.webp"
-                            alt="CloseCut Quick Add flow for adding a past watch" loading="lazy" />
-                        <figcaption>Quick Add for past watches</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="closecut/assets/screenshots/quickpick-mobile.webp"
-                            alt="CloseCut QuickPick showing a personal watch suggestion and its reasons" loading="lazy" />
-                        <figcaption>QuickPick decision support</figcaption>
-                    </figure>
-                </div>
-
-                <div class="upcoming-timeline" aria-label="CloseCut development timeline">
-                    <article class="timeline-step reveal">
-                        <span class="timeline-marker" aria-hidden="true"></span>
-                        <span class="timeline-step-tag">Foundation</span>
-                        <h3>Product definition</h3>
-                        <p>
-                            Defined a private, mood-aware way to remember what someone watched, when they watched it,
-                            and why it mattered—without turning the product into a public ratings feed.
-                        </p>
-                    </article>
-
-                    <article class="timeline-step reveal">
-                        <span class="timeline-marker" aria-hidden="true"></span>
-                        <span class="timeline-step-tag">Design</span>
-                        <h3>UX and product system</h3>
-                        <p>
-                            Designed onboarding, Quick Add, detailed memories, personal history, QuickPick, settings,
-                            and explicit Circle sharing across accessible, localized flows.
-                        </p>
-                    </article>
-
-                    <article class="timeline-step reveal">
-                        <span class="timeline-marker" aria-hidden="true"></span>
-                        <span class="timeline-step-tag">Engineering</span>
-                        <h3>Native iOS implementation</h3>
-                        <p>
-                            Built the app with SwiftUI, SwiftData, Firebase authentication, supported synchronization,
-                            local-first persistence, validation, and testable domain logic.
-                        </p>
-                    </article>
-
-                    <article class="timeline-step reveal">
-                        <span class="timeline-marker" aria-hidden="true"></span>
-                        <span class="timeline-step-tag">Validation</span>
-                        <h3>TestFlight and release hardening</h3>
-                        <p>
-                            Used beta feedback, real-device testing, crash logs, and production debugging to harden
-                            full Journal flows before release.
-                        </p>
-                    </article>
-
-                    <article class="timeline-step current reveal" aria-current="step">
-                        <span class="timeline-marker" aria-hidden="true"></span>
-                        <span class="timeline-step-tag">Live &amp; evolving</span>
-                        <h3>CloseCut 1.4 is live; Android underway</h3>
-                        <p>
-                            CloseCut 1.4 is publicly available on the App Store. The product is now continuing
-                            real-user feedback, continued iOS iteration, and expansion to Android without moving away
-                            from its private, memory-first foundation.
-                        </p>
-                    </article>
-                </div>
-            </section>
         </main>
 
         <footer id="footer">
@@ -933,7 +920,6 @@
 
     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
     <script src="assets/js/nav.js"></script>
-    <script src="assets/js/analytics.js"></script>
     <script src="assets/js/projects.js"></script>
 </body>
 

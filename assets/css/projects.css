@@ -49,7 +49,7 @@
 }
 .filter-btn.active {
   border-color: var(--accent);
-  background: var(--accent);
+  background: var(--accent-dark);
   color: #fff !important;
 }
 
@@ -69,7 +69,7 @@
   line-height: 1.5;
 }
 .project-metrics .metric strong {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -309,15 +309,26 @@ section.project-section[data-category].project-filter-hidden {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: .15rem;
 }
 #main .project-swiper .swiper-pagination-bullet {
-  width: 6px;
-  height: 6px;
-  background: rgba(240, 236, 227, 0.35);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  background: transparent;
   opacity: 1;
 }
-#main .project-swiper .swiper-pagination-bullet-active {
+#main .project-swiper .swiper-pagination-bullet::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(240, 236, 227, .55);
+}
+#main .project-swiper .swiper-pagination-bullet-active::before {
   background: var(--cream);
 }
 
@@ -452,9 +463,15 @@ section.project-section[data-category].project-filter-hidden {
 }
 .closecut-product-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 2.5rem auto 3.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  margin: 1.5rem auto 3.5rem;
+}
+.closecut-visual-review {
+  margin-top: 3rem;
+}
+.closecut-visual-review > p {
+  color: var(--cream-2);
 }
 .closecut-product-gallery figure {
   margin: 0;
@@ -462,8 +479,12 @@ section.project-section[data-category].project-filter-hidden {
 }
 .closecut-product-gallery img {
   width: min(100%, 280px);
+  height: auto;
   border-radius: 18px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+}
+.closecut-product-gallery .closecut-gallery-tablet img {
+  width: 100%;
 }
 .closecut-product-gallery figcaption {
   margin-top: 0.75rem;
@@ -604,13 +625,12 @@ section.project-section[data-category].project-filter-hidden {
 }
 
 @media (max-width: 680px) {
-  .closecut-case-grid,
-  .closecut-product-gallery {
+  .closecut-case-grid {
     grid-template-columns: 1fr;
   }
 
-  .closecut-product-gallery img {
-    width: min(76vw, 320px);
+  .closecut-product-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project-header {
@@ -704,3 +724,5 @@ section.project-section[data-category].project-filter-hidden {
   border-radius: var(--r-md);
   background: var(--surface-2);
 }
+
+.project-filters[hidden] { display: none; }

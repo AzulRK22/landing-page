@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CloseCut Movie Journal for iPhone — Private Film &amp; TV Diary</title>
+  <title>CloseCut: Movie Journal — Private Film &amp; Series Diary</title>
   <meta name="description"
-    content="CloseCut is a private movie and series journal for remembering what you watched, what stayed with you, and deciding what to watch next. Available now on the App Store." />
+    content="Keep a private film and series diary, build your watchlist, and find something to watch next with CloseCut." />
   <meta name="robots" content="index,follow" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-title" content="CloseCut" />
   <link rel="canonical" href="https://www.azulrk.com/closecut/" />
+  <link rel="alternate" hreflang="en-US" href="https://www.azulrk.com/closecut/" />
+  <link rel="alternate" hreflang="es-MX" href="https://www.azulrk.com/closecut/es/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://www.azulrk.com/closecut/pt-br/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.azulrk.com/closecut/" />
   <link rel="icon" href="../images/CloseCut/final%20icon%20closecut.webp" type="image/webp" />
   <link rel="apple-touch-icon" href="../images/CloseCut/final%20icon%20closecut.webp" />
   <link rel="preload" as="image" href="assets/screenshots/journal-hero.webp"
@@ -18,9 +22,9 @@
     imagesizes="(max-width: 720px) 76vw, 370px" />
   <meta property="og:site_name" content="CloseCut" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="CloseCut — More Than Ratings" />
+  <meta property="og:title" content="CloseCut: Movie Journal — Remember What You Watched" />
   <meta property="og:description"
-    content="A private movie and series journal for remembering what you watched, what stayed with you, and deciding what to watch next. Available now on the App Store." />
+    content="Keep a private film and series diary, build your watchlist, and find something to watch next with CloseCut." />
   <meta property="og:url" content="https://www.azulrk.com/closecut/" />
   <meta property="og:image" content="https://www.azulrk.com/closecut/assets/social/closecut-og.png" />
   <meta property="og:image:type" content="image/png" />
@@ -28,22 +32,22 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="CloseCut logo centered on a dark purple background" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CloseCut — More Than Ratings" />
-  <meta name="twitter:description" content="A private movie and series journal for remembering what you watched, what stayed with you, and deciding what to watch next. Available now on the App Store." />
+  <meta name="twitter:title" content="CloseCut: Movie Journal — Remember What You Watched" />
+  <meta name="twitter:description" content="Keep a private film and series diary, build your watchlist, and find something to watch next with CloseCut." />
   <meta name="twitter:image" content="https://www.azulrk.com/closecut/assets/social/closecut-og.png" />
   <meta name="twitter:image:alt" content="CloseCut logo centered on a dark purple background" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "MobileApplication",
-      "name": "CloseCut",
+      "name": "CloseCut: Movie Journal",
       "alternateName": "CloseCut Journal",
       "url": "https://www.azulrk.com/closecut/",
       "downloadUrl": "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB",
       "sameAs": "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB",
       "applicationCategory": "EntertainmentApplication",
-      "operatingSystem": "iOS, iPadOS",
-      "availableLanguage": ["English", "Spanish", "Portuguese"],
+      "operatingSystem": "iOS",
+      "availableLanguage": ["en", "es-MX", "pt-BR"],
       "description": "A private movie and series journal for remembering what you watched, what stayed with you, and deciding what to watch next.",
       "author": {
         "@type": "Person",
@@ -71,7 +75,7 @@
       <button class="marketing-nav-toggle" type="button" aria-expanded="false"
         aria-controls="marketing-nav"><span></span><span></span><span class="sr-only">Open navigation</span></button>
       <nav id="marketing-nav" class="marketing-nav" aria-label="CloseCut navigation">
-        <a href="#top">Home</a><a href="#features">Features</a><a href="library/">Library</a><a
+        <a href="#features">Features</a><a href="movie-journal/">Journal guide</a><a href="movie-night/">Movie night guide</a><a
           href="privacy/" data-analytics="privacy-link" data-analytics-location="navigation">Privacy</a><a
           href="terms/">Terms</a><a href="support/" data-analytics="support-link"
           data-analytics-location="navigation">Support</a><a href="../index.html"
@@ -82,18 +86,19 @@
   </header>
 
   <main id="main">
+    <div class="marketing-container locale-bar"><nav class="locale-links" aria-label="Languages"><a href="./" lang="en-US" aria-current="page">English</a> <a href="es/" lang="es-MX" hreflang="es-MX" data-grow-event="language_select" data-grow-location="es-MX">Español (México)</a> <a href="pt-br/" lang="pt-BR" hreflang="pt-BR" data-grow-event="language_select" data-grow-location="pt-BR">Português (Brasil)</a></nav></div>
     <section class="hero marketing-container" id="top" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
         <div class="product-lockup"><img src="../images/CloseCut/final%20icon%20closecut.webp" alt="CloseCut app icon"
-            width="64" height="64" /><span>CloseCut for iPhone</span></div>
-        <p class="eyebrow" data-release-eyebrow>Now on the App Store</p>
-        <h1 id="hero-title">More than ratings.</h1>
-        <p class="hero-lede">A private place for the movies and series you watch—remember what stayed with you, build your personal history, and make the next choice easier.</p>
+            width="64" height="64" /><span>CloseCut: Movie Journal</span></div>
+        <p class="eyebrow">Private movie &amp; series journal</p>
+        <h1 id="hero-title">Remember more than the rating.</h1>
+        <p class="hero-lede">Keep a private journal of the movies and series you watch. Save what stayed with you, revisit your memories, and find something worth watching next.</p>
         <div class="button-row"><a class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta
             data-cta-location="hero-primary">Download on the App Store</a><a
             class="button button-quiet" href="#features" data-analytics="explore-cta"
             data-analytics-location="hero-secondary">Explore CloseCut</a></div>
-        <p class="fine-print"><span data-release-status>CloseCut 1.4 is available now on iPhone through the App Store.</span></p>
+        <p class="fine-print"><span data-release-status>CloseCut is available on the App Store.</span></p>
       </div>
       <figure class="hero-device feature-art feature-art-full reveal">
         <div class="feature-art-shell">
@@ -108,6 +113,11 @@
       </figure>
     </section>
 
+    <nav class="marketing-container journey-nav" aria-label="Explore the experience">
+      <a href="#features">Remember</a><a href="#decide">Discover and decide</a>
+      <a href="#share">Share and plan</a><a href="#reflect">Reflect</a>
+    </nav>
+
     <section class="problem-section" aria-labelledby="problem-title">
       <div class="marketing-container problem-inner reveal">
         <p class="eyebrow">A quieter place for your taste</p>
@@ -119,8 +129,8 @@
 
     <div id="features">
       <section class="product-section marketing-container" aria-labelledby="journal-title">
-        <div class="section-copy reveal"><span class="section-number">01</span>
-          <p class="eyebrow">Personal memory</p>
+        <div class="section-copy reveal">
+          <p class="eyebrow">Remember · Journal</p>
           <h2 id="journal-title">Keep the mood, moment, and meaning.</h2>
           <p>Entry Detail keeps the personal context behind a title together: memory, key moment, verdict, feelings,
             watch context, and the signals you chose to save.</p>
@@ -154,7 +164,7 @@
               </picture>
             </div>
           </figure>
-          <div class="section-copy reveal"><span class="section-number">02</span>
+          <div class="section-copy reveal">
             <p class="eyebrow">Quick Add</p>
             <h2 id="quick-add-title">Add past watches in seconds.</h2>
             <p>Your history did not start when you installed the app. Search a movie or series, choose an approximate
@@ -172,7 +182,7 @@
       </section>
 
       <section class="product-section marketing-container" aria-labelledby="timeline-title">
-        <div class="section-copy reveal"><span class="section-number">03</span>
+        <div class="section-copy reveal">
           <p class="eyebrow">Find and revisit</p>
           <h2 id="timeline-title">Search, filter, and return to any memory.</h2>
           <p>Library brings Journal entries into one searchable view with media, favorite, shared, and recency
@@ -190,7 +200,7 @@
         </figure>
       </section>
 
-      <section class="product-section product-section-alt feature-showcase" aria-labelledby="quickpick-title">
+      <section class="product-section product-section-alt feature-showcase" id="decide" aria-labelledby="quickpick-title">
         <div class="marketing-container product-grid">
           <figure class="product-shot feature-art feature-art-crop reveal">
             <div class="feature-art-shell">
@@ -202,10 +212,10 @@
               </picture>
             </div>
           </figure>
-          <div class="section-copy reveal"><span class="section-number">04</span>
-            <p class="eyebrow">QuickPick</p>
+          <div class="section-copy reveal">
+            <p class="eyebrow">Discover and decide · QuickPick</p>
             <h2 id="quickpick-title">One thoughtful pick, with a reason.</h2>
-            <p>QuickPick uses explainable, rule-based signals from your Journal to narrow the choice.</p>
+            <p>Find movies and series in Discover, save them to Want to Watch, or let QuickPick narrow the choice using signals from your Journal.</p>
             <div class="feature-notes">
               <article><strong>Understand the pick</strong><span>See the taste signals that brought a title
                   forward.</span></article>
@@ -221,14 +231,13 @@
       </section>
 
       <section class="product-section marketing-container" aria-labelledby="battle-title">
-        <div class="section-copy reveal"><span class="section-number">05</span>
+        <div class="section-copy reveal">
           <p class="eyebrow">Decide your way</p>
           <h2 id="battle-title">Choose in the way that fits the moment.</h2>
-          <p>Use guided choices, take turns with Pass &amp; Play on one device, or decide with shared Circle context.</p>
+          <p>Use guided choices or take turns with Pass &amp; Play on one device.</p>
           <ul class="feature-list">
             <li>Choose for Me</li>
             <li>Pass &amp; Play</li>
-            <li>Play with a Circle</li>
           </ul>
         </div>
         <figure class="product-shot feature-art feature-art-crop reveal">
@@ -244,19 +253,16 @@
       </section>
     </div>
 
-    <section class="social-section marketing-container" aria-labelledby="circles-title">
-      <div class="section-copy reveal"><span class="section-number">06</span>
-        <p class="eyebrow">Trusted coordination</p>
+    <section class="social-section marketing-container" id="share" aria-labelledby="circles-title">
+      <div class="section-copy reveal">
+        <p class="eyebrow">Share and plan · Circles</p>
         <h2 id="circles-title">Turn a shared choice into a real plan.</h2>
-        <p>Share selected memories with a private Circle, discuss a title, and keep the plan in context.</p>
+        <p>Use Watch Plans to settle on a title and a time with people you invite, without opening up your private Journal.</p>
         <ul class="feature-list">
           <li>Membership-based private Circles</li>
-          <li>Comments, reactions, and explicit sharing</li>
           <li>Proposed, waiting, confirmed, and follow-up plan states</li>
           <li>Local Watch Plan reminders</li>
         </ul>
-        <p class="honest-note">Circle QuickPick requires at least three eligible memories already shared in that Circle
-          context.</p>
       </div>
       <figure class="product-shot feature-art feature-art-crop reveal">
         <div class="feature-art-shell">
@@ -270,7 +276,7 @@
       </figure>
     </section>
 
-    <section class="product-section product-section-alt feature-showcase" aria-labelledby="insights-title">
+    <section class="product-section product-section-alt feature-showcase" id="reflect" aria-labelledby="insights-title">
       <div class="marketing-container product-grid">
         <figure class="product-shot feature-art feature-art-crop reveal">
           <div class="feature-art-shell">
@@ -282,10 +288,10 @@
             </picture>
           </div>
         </figure>
-        <div class="section-copy reveal"><span class="section-number">07</span>
-          <p class="eyebrow">Insights</p>
+        <div class="section-copy reveal">
+          <p class="eyebrow">Reflect · Insights and Wrap</p>
           <h2 id="insights-title">See the shape of your taste.</h2>
-          <p>Discover patterns across what you remember, rewatch, and choose.</p>
+          <p>See which genres and viewing habits keep showing up in Insights, or revisit highlights with a visual Wrap.</p>
           <p class="honest-note">Insights appear as your history grows. Some breakdowns can appear from three active
             entries where supported. Taste Signature requires at least five active entries and enough supported
             signals.</p>
@@ -293,9 +299,16 @@
       </div>
     </section>
 
+    <section class="marketing-container guide-links" aria-labelledby="guides-title">
+      <h2 id="guides-title">Make more of movie night</h2>
+      <div><a href="movie-journal/" data-grow-event="guide_open" data-grow-location="home-movie-journal">Start a movie journal <span>Try a two-minute entry and find your next writing prompt.</span></a>
+      <a href="movie-night/" data-grow-event="guide_open" data-grow-location="home-movie-night">Pick a movie together <span>A short decision process for friends with different tastes.</span></a></div>
+      <a class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta data-cta-location="after-experiences">Download on the App Store</a>
+    </section>
+
     <section class="privacy-feature" id="privacy" aria-labelledby="privacy-title">
       <div class="marketing-container privacy-editorial">
-        <div class="section-copy reveal"><span class="section-number">08</span>
+        <div class="section-copy reveal">
           <p class="eyebrow">Privacy</p>
           <h2 id="privacy-title">Private by default.</h2>
           <p>Your personal memories stay private unless you explicitly choose to share them with a Circle.</p>
@@ -322,22 +335,18 @@
         <p class="eyebrow">Also in CloseCut</p>
         <h2 id="also-title">More features you’ll find</h2>
         <ul class="also-list">
-          <li>Want to Watch</li>
           <li>Cinema context</li>
           <li>Awards Picks</li>
-          <li>Wrap summaries</li>
           <li>Shareable cards</li>
           <li>Calendar export</li>
-          <li>Light, Dark and System</li>
-          <li>English, Spanish, Brazilian Portuguese</li>
         </ul>
       </div>
     </section>
 
     <section class="devices-section marketing-container" aria-labelledby="devices-title">
       <div class="devices-inner reveal"><p class="eyebrow">Built for</p>
-        <h2 id="devices-title">Built for iPhone and iPad</h2>
-        <p>Available in English, Spanish, and Brazilian Portuguese. Light, Dark, and System appearance supported.</p>
+        <h2 id="devices-title">Make it yours</h2>
+        <p>Use CloseCut in English, español (México), or português (Brasil), with Light, Dark, or System appearance.</p>
       </div>
     </section>
 
@@ -345,10 +354,10 @@
       <div class="marketing-container testflight-inner reveal"><img
           src="../images/CloseCut/final%20icon%20closecut.webp" alt="CloseCut app icon" width="88" height="88"
           loading="lazy" />
-        <p class="eyebrow" data-release-final-eyebrow>CloseCut 1.4 is available now</p>
+        <p class="eyebrow" data-release-final-eyebrow>On the App Store</p>
         <h2 id="app-store-title" data-release-final-title>Make your watch history worth remembering.</h2>
-        <p data-release-final-body>Get CloseCut on the App Store for iPhone.</p><a
-          class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta data-cta-location="final-cta">Download on the App Store</a><small data-release-fine-print>Available for iPhone.</small>
+        <p data-release-final-body>Start your private movie and series journal.</p><a
+          class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta data-cta-location="final-cta">Download on the App Store</a>
       </div>
     </section>
 
@@ -358,7 +367,7 @@
         <h2 id="faq-title">Frequently asked questions</h2>
         <div class="faq-list">
           <details><summary class="faq-toggle" data-qa="app-store">Is CloseCut available on the App Store?</summary>
-            <div class="faq-body" data-release-faq>Yes. CloseCut 1.4 is available now on iPhone through the App Store.</div>
+            <div class="faq-body" data-release-faq>Yes. CloseCut is available on the App Store.</div>
           </details>
           <details><summary class="faq-toggle" data-qa="social">What can a Circle see?</summary>
             <div class="faq-body">Only content explicitly shared with that Circle and Circle-scoped activity.
@@ -371,7 +380,7 @@
             <div class="faq-body">No. CloseCut uses TMDB for title metadata but does not currently provide streaming availability.</div>
           </details>
           <details><summary class="faq-toggle" data-qa="devices">What devices and languages are supported?</summary>
-            <div class="faq-body">CloseCut is built for iPhone and iPad and supports English, Spanish, and Brazilian Portuguese.</div>
+            <div class="faq-body">CloseCut supports English, Mexican Spanish, and Brazilian Portuguese. Check the App Store for current device compatibility.</div>
           </details>
           <details><summary class="faq-toggle" data-qa="quickpick">When does QuickPick become available?</summary>
             <div class="faq-body">QuickPick requires at least three eligible Journal entries and becomes more useful as
@@ -402,7 +411,7 @@
             height="36" loading="lazy" /><span>CloseCut</span></a>
         <p>A private Journal for movies and series, independently made.</p>
       </div>
-        <nav aria-label="Product links"><strong>Product</strong><a href="#features">Features</a><a
+        <nav aria-label="Product links"><strong>Product</strong><a href="#features">Features</a><a href="library/">Product Library</a><a
           href="#privacy">Privacy</a><a href="support/" data-analytics="support-link"
           data-analytics-location="footer-product">Support</a><a href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta
           data-cta-location="footer-product">Download on the App Store</a></nav>
@@ -417,7 +426,6 @@
       <p class="copyright">&copy; <span id="year">2026</span> Azul Grisel Ramirez Kuri</p>
     </div>
   </footer>
-  <script src="../assets/js/analytics.js"></script>
   <script src="closecut.js"></script>
 </body>
 

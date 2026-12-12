@@ -1,19 +1,16 @@
 # CloseCut Library
 
-The CloseCut Library publishes reviewed, public-safe product documentation. All six canonical volumes are published.
+The CloseCut Library publishes reviewed, public-safe product documentation. Only the reviewed reading editions below are included in this deployment.
 
 ## Published volumes
 
 | Volume | Public package | Manifest | PDF | Chapters | Pages | Decisions |
 | --- | --- | --- | --- | ---: | ---: | ---: |
-| Product Vision & Requirements | `books/product-vision/` | `books/product-vision/manifest.json` | `CloseCut_Product_Vision_Requirements_v1.pdf` | 49 | 107 | 10 PDRs |
 | Experience Design System | `books/experience-design/` | `books/experience-design/manifest.json` | `CloseCut_Experience_Design_System_v1.pdf` | 12 | 132 | 8 EDRs |
 | Engineering Architecture | `books/engineering-architecture/` | `books/engineering-architecture/manifest.json` | `CloseCut_Engineering_Architecture_Public_Edition_v1.pdf` | 47 | 49 | 8 ADRs |
-| Backend, Infrastructure & Security | `books/backend-security/` | `books/backend-security/manifest.json` | `CloseCut_Backend_Infrastructure_Security_Public_Edition_v1.pdf` | 14 | 21 | 11 BDRs |
 | Quality, Release & Operations | `books/quality-release-operations/` | `books/quality-release-operations/manifest.json` | `CloseCut_Quality_Release_Operations_Public_Edition_v1.pdf` | 34 | 52 | 15 QDRs |
-| Brand, Marketing & Growth System | `books/brand-marketing-growth/` | `books/brand-marketing-growth/manifest.json` | `CloseCut_Brand_Marketing_Growth_System_Public_Edition_v1.pdf` | 37 | 265 | 20 MDRs |
 
-All published volumes use `/closecut/library/book.html?id=<book-id>` and the same dependency-free reader. Each package preserves the canonical manuscript, ordered chapter Markdown, generated semantic HTML, public Mermaid diagrams, accepted decision records, and searchable PDF. Brand, Marketing & Growth additionally includes 7 diagrams, a public glossary, and 8 public-safe operating resources.
+All published volumes use `/closecut/library/book.html?id=<book-id>` and the same dependency-free reader. Each package includes a public manuscript, ordered chapter Markdown, generated semantic HTML, public Mermaid diagrams, accepted decision records, and searchable PDF.
 
 ## Publication and import policy
 
@@ -50,14 +47,11 @@ node --check closecut/closecut.js
 node --check closecut/library/library.js
 node --check closecut/library/reader.js
 python3 -m json.tool closecut/library/data/books.json > /dev/null
-python3 -m json.tool closecut/library/books/product-vision/manifest.json > /dev/null
 python3 -m json.tool closecut/library/books/experience-design/manifest.json > /dev/null
 python3 -m json.tool closecut/library/books/engineering-architecture/manifest.json > /dev/null
-python3 -m json.tool closecut/library/books/backend-security/manifest.json > /dev/null
 python3 -m json.tool closecut/library/books/quality-release-operations/manifest.json > /dev/null
-python3 -m json.tool closecut/library/books/brand-marketing-growth/manifest.json > /dev/null
 xmllint --noout sitemap.xml
 git diff --check
 ```
 
-Every volume requires its own content, privacy, security, claims, accessibility, and publication review before `available` becomes `true`. All six canonical volumes have completed their public-edition review.
+Every volume requires its own content, privacy, security, claims, accessibility, and publication review before `available` becomes `true`. Product Vision, Backend & Security, and Brand & Growth are temporarily withheld in full. Removing current files does not retract historical Git objects or copies cached by third parties.

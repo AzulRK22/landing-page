@@ -78,8 +78,8 @@ for (const file of documents) {
     }
   }
 
-  if (count(source, /assets\/js\/analytics\.js/gi) !== 1) {
-    errors.push(`${relative}: shared analytics must be included exactly once`);
+  if (/assets\/js\/analytics\.js|googletagmanager\.com|google-analytics\.com/i.test(source)) {
+    errors.push(`${relative}: website analytics must remain disabled`);
   }
 
   const canonical = source.match(
@@ -99,6 +99,22 @@ for (const file of documents) {
     const target = localTarget(file, match[1]);
     if (target && !fs.existsSync(target)) {
       errors.push(`${relative}: broken local reference ${match[1]}`);
+    }
+  }
+
+  for (const [, srcset] of source.matchAll(/\b(?:image)?srcset=["']([^"']+)["']/gi)) {
+    for (const candidate of srcset.split(",")) {
+      const [reference] = candidate.trim().split(/\s+/);
+      const target = localTarget(file, reference);
+      if (target && !fs.existsSync(target)) errors.push(`${relative}: broken responsive image ${reference}`);
+    }
+  }
+
+  for (const [, json] of source.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+    try {
+      JSON.parse(json);
+    } catch {
+      errors.push(`${relative}: invalid JSON-LD`);
     }
   }
 
@@ -125,6 +141,25 @@ if (new Set(sitemapUrls).size !== sitemapUrls.length) {
 for (const canonical of canonicals.keys()) {
   if (!sitemapUrls.includes(canonical)) {
     errors.push(`sitemap.xml: missing indexable canonical ${canonical}`);
+  }
+}
+
+const marketingLocales = new Map([
+  ["en-US", "https://www.azulrk.com/closecut/"],
+  ["es-MX", "https://www.azulrk.com/closecut/es/"],
+  ["pt-BR", "https://www.azulrk.com/closecut/pt-br/"],
+]);
+for (const [locale, canonical] of marketingLocales) {
+  const relative = canonicals.get(canonical);
+  const document = relative && fs.readFileSync(path.join(root, relative), "utf8");
+  if (!document?.includes(`<html lang="${locale}">`)) {
+    errors.push(`${canonical}: missing self-canonical marketing page for ${locale}`);
+    continue;
+  }
+  for (const [language, url] of [...marketingLocales, ["x-default", marketingLocales.get("en-US")]]) {
+    if (!document.includes(`rel="alternate" hreflang="${language}" href="${url}"`)) {
+      errors.push(`${relative}: missing alternate ${language}`);
+    }
   }
 }
 

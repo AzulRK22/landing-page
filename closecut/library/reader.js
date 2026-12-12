@@ -100,6 +100,9 @@
     if (!response.ok) throw new Error(`Chapter request failed: ${response.status}`);
     const markup = await response.text();
     content.replaceChildren(sanitizeFragment(markup));
+    content.querySelectorAll("pre, .reader-table-wrap").forEach((region) => {
+      region.tabIndex = 0;
+    });
     content.hidden = false;
     activeChapterId = chapter.id;
     updateToc(chapter.id);

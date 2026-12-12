@@ -1,14 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Put the shipped product first: it is the strongest evidence of end-to-end ownership.
-  const pageHero = document.querySelector(".projects-page-hero");
-  const closeCutCaseStudy = document.querySelector("#upcoming-projects");
-  if (pageHero && closeCutCaseStudy) {
-    pageHero.insertAdjacentElement("afterend", closeCutCaseStudy);
-    if (window.location.hash === "#upcoming-projects") {
-      requestAnimationFrame(() => closeCutCaseStudy.scrollIntoView());
-    }
-  }
-
   const revealEls = document.querySelectorAll(".reveal");
 
   if ("IntersectionObserver" in window) {
@@ -33,7 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Project filter functionality
-  const filterBtns = document.querySelectorAll(".filter-btn");
+  const filters = document.querySelector(".project-filters");
+  const filterBtns = filters.querySelectorAll(".filter-btn");
+  filters.hidden = false;
   const projectSections = document.querySelectorAll(
     "section.project-section[data-category]",
   );
@@ -43,8 +35,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const filter = btn.getAttribute("data-filter");
 
       // Update active button
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      filterBtns.forEach((button) => {
+        button.classList.toggle("active", button === btn);
+        button.setAttribute("aria-pressed", String(button === btn));
+      });
 
       // Filter projects
       projectSections.forEach((section) => {

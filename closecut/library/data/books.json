@@ -1,28 +1,11 @@
 {
   "library": {
     "title": "CloseCut Library",
-    "subtitle": "Six books. One product truth.",
+    "subtitle": "Public Reading Editions",
     "version": "1.0",
     "updatedAt": "2026-07-14"
   },
   "books": [
-    {
-      "id": "product-vision",
-      "order": 1,
-      "title": "Product Vision & Requirements",
-      "shortTitle": "Product Vision",
-      "subtitle": "The Foundational Product Specification",
-      "version": "1.0",
-      "status": "canonical",
-      "visibility": "public",
-      "description": "The product vision, principles, scope, requirements, and long-term direction of CloseCut.",
-      "readerUrl": "book.html?id=product-vision",
-      "manifest": "books/product-vision/manifest.json",
-      "chapterCount": 49,
-      "pageCount": 107,
-      "pdf": "books/product-vision/CloseCut_Product_Vision_Requirements_v1.pdf",
-      "available": true
-    },
     {
       "id": "experience-design",
       "order": 2,
@@ -33,12 +16,12 @@
       "status": "canonical",
       "visibility": "public",
       "description": "The visual, interaction, accessibility, motion, and experience system behind CloseCut.",
-            "readerUrl": "book.html?id=experience-design",
-            "manifest": "books/experience-design/manifest.json",
-            "chapterCount": 12,
-            "pageCount": 132,
-            "pdf": "books/experience-design/CloseCut_Experience_Design_System_v1.pdf",
-            "available": true
+      "readerUrl": "book.html?id=experience-design",
+      "manifest": "books/experience-design/manifest.json",
+      "chapterCount": 12,
+      "pageCount": 132,
+      "pdf": "books/experience-design/CloseCut_Experience_Design_System_v1.pdf",
+      "available": true
     },
     {
       "id": "engineering-architecture",
@@ -58,23 +41,6 @@
       "available": true
     },
     {
-      "id": "backend-security",
-      "order": 4,
-      "title": "Backend, Infrastructure & Security",
-      "shortTitle": "Backend & Security",
-      "subtitle": "The Canonical Data and Platform Specification",
-      "version": "1.0",
-      "status": "canonical",
-      "visibility": "public",
-      "description": "The data, synchronization, infrastructure, privacy, and security model of CloseCut.",
-      "readerUrl": "book.html?id=backend-security",
-      "manifest": "books/backend-security/manifest.json",
-      "chapterCount": 14,
-      "pageCount": 21,
-      "pdf": "books/backend-security/CloseCut_Backend_Infrastructure_Security_Public_Edition_v1.pdf",
-      "available": true
-    },
-    {
       "id": "quality-release-operations",
       "order": 5,
       "title": "Quality, Release & Operations",
@@ -89,23 +55,6 @@
       "chapterCount": 34,
       "pageCount": 52,
       "pdf": "books/quality-release-operations/CloseCut_Quality_Release_Operations_Public_Edition_v1.pdf",
-      "available": true
-    },
-    {
-      "id": "brand-marketing-growth",
-      "order": 6,
-      "title": "Brand, Marketing & Growth System",
-      "shortTitle": "Brand & Growth",
-      "subtitle": "The Canonical Market Expression Specification",
-      "version": "1.0",
-      "status": "canonical",
-      "visibility": "public",
-      "description": "The brand, positioning, messaging, launch, content, community, and growth system of CloseCut.",
-      "readerUrl": "book.html?id=brand-marketing-growth",
-      "manifest": "books/brand-marketing-growth/manifest.json",
-      "chapterCount": 37,
-      "pageCount": 265,
-      "pdf": "books/brand-marketing-growth/CloseCut_Brand_Marketing_Growth_System_Public_Edition_v1.pdf",
       "available": true
     }
   ]

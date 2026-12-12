@@ -3,6 +3,7 @@
  */
 const CLOSECUT_RELEASE = {
   state: "live",
+  version15Available: false,
   appStoreURL: "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB"
 };
 document.documentElement.classList.add("js");
@@ -11,13 +12,13 @@ document.documentElement.classList.add("js");
   const RELEASE_COPY = {
     live: {
       eyebrow: "Now on the App Store",
-      status: "CloseCut 1.4 is available now on iPhone through the App Store.",
+      status: "CloseCut is available on the App Store.",
       supporting: "",
       cta: "Download on the App Store",
-      finalEyebrow: "CloseCut 1.4 is available now",
+      finalEyebrow: "On the App Store",
       finalTitle: "Make your watch history worth remembering.",
-      finalBody: "Get CloseCut on the App Store for iPhone.",
-      faq: "Yes. CloseCut 1.4 is available now on iPhone through the App Store.",
+      finalBody: "Start your private movie and series journal.",
+      faq: "Yes. CloseCut is available on the App Store.",
     },
   };
 
@@ -54,14 +55,12 @@ document.documentElement.classList.add("js");
     setText("[data-release-final-title]", copy.finalTitle);
     setText("[data-release-final-body]", copy.finalBody);
     setText("[data-release-faq]", copy.faq);
-    setText("[data-release-fine-print]", useAppStore ? "Available for iPhone." : "Visit Support for current availability.");
-
     document.querySelectorAll("[data-release-cta]").forEach((link) => {
       link.textContent = useAppStore ? copy.cta : "Check availability";
       link.href = useAppStore ? release.appStoreURL : supportURL;
       if (useAppStore) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
       } else {
         link.removeAttribute("target");
         link.removeAttribute("rel");
@@ -102,7 +101,12 @@ document.documentElement.classList.add("js");
     if (toggleLabel) toggleLabel.textContent = willOpen ? "Close navigation" : "Open navigation";
   });
   nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNavigation));
-  window.addEventListener("keydown", (event) => { if (event.key === "Escape") closeNavigation(); });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      closeNavigation();
+      toggle.focus();
+    }
+  });
   window.matchMedia("(min-width: 961px)").addEventListener?.("change", (event) => { if (event.matches) closeNavigation(); });
 
   const reveals = document.querySelectorAll(".reveal");

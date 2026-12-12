@@ -201,8 +201,8 @@ header#header {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(240, 236, 227, 0.1);
   border-radius: 999px;
   background: rgba(240, 236, 227, 0.06);
@@ -283,9 +283,12 @@ body.nav-open {
     height: auto;
     min-height: 100dvh;
     overscroll-behavior: contain;
+    visibility: hidden;
+    overflow-y: auto;
   }
   body.nav-open #nav {
     right: 0;
+    visibility: visible;
   }
 
   #nav .links {
@@ -340,11 +343,11 @@ body.nav-open {
 /* FIX: footer text and links */
 #footer p {
   font-size: 0.875rem;
-  color: var(--ink-4) !important;
+  color: var(--ink-3) !important;
   margin: 0;
 }
 #footer p a {
-  color: var(--ink-4) !important;
+  color: var(--ink-3) !important;
   transition: color var(--t-fast);
 }
 #footer p a:hover {

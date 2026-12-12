@@ -9,6 +9,7 @@
     btn?.setAttribute("aria-expanded", "true");
     btn?.setAttribute("aria-label", "Close menu");
     backdrop?.removeAttribute("hidden");
+    nav?.querySelector("a[href]")?.focus();
   }
 
   function closeNav() {
@@ -32,7 +33,10 @@
   });
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeNav();
+    if (e.key === "Escape" && body.classList.contains("nav-open")) {
+      closeNav();
+      btn?.focus();
+    }
   });
 
   const mq = window.matchMedia("(min-width: 881px)");

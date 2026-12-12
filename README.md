@@ -145,6 +145,20 @@ Then visit:
 * Portfolio: `http://localhost:8000/`
 * CloseCut: `http://localhost:8000/closecut/`
 
+### CloseCut review workflow
+
+See [release and growth operations](./docs/growth-operations.md) for the deployment
+checklist, search setup, and first 30-day review.
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root.
+Refresh the browser after saving changes; there is no build step.
+
+* Marketing: `/closecut/`, `/closecut/es/`, `/closecut/pt-br/`
+* Guides: `/closecut/movie-journal/` (includes the prompt tool), `/closecut/movie-night/`
+* Support: `/closecut/support/`
+
+This deployment contains public artwork only. Preview query parameters do not activate content.
+
 ---
 
 ## Quality checks
@@ -155,7 +169,6 @@ Before publishing changes:
 git diff --check
 node scripts/audit-site.mjs
 node --check closecut/closecut.js
-node --check assets/js/analytics.js
 node --check assets/js/home.js
 node --check assets/js/projects.js
 node --check assets/js/tech.js
