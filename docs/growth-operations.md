@@ -3,7 +3,7 @@
 ## Website publication
 
 - Run the site audit, JavaScript syntax checks, sitemap XML validation, and Git whitespace checks. Check the three marketing locales, the prompt generator, privacy and support, the portfolio, and the published Library reader and PDF links.
-- Keep the original review branch local. Do not merge or push it: it contains candidate assets. This deployment carries only public artwork and ignores the preview query. Set the release flag to true and add approved release assets and copy only after verifying public App Store availability and obtaining explicit internal release authorization.
+- CloseCut 1.5 marketing is active in EN, ES-MX, and pt-BR with reviewed, existing artwork. Preview parameters do not change the page. Keep the original review branch local; do not merge it into production.
 - The Library ships the Experience Design, Engineering Architecture, and Quality, Release & Operations editions. Product Vision, Backend & Security, and Brand & Growth are withheld pending public-edition preparation. Removing files from the current site does not retract prior Git objects, downloads, or external caches.
 
 ## Search setup
@@ -15,3 +15,7 @@
 ## Website analytics
 
 GA4 is disabled in this revision; App Store links and the prompt generator work without it. No website analytics ingestion is expected. Before a future re-enable, verify consent before any script or requests, withdrawal and first-party cookie cleanup, and matching localized notices. In the GA4 property verify the web stream, retention and deletion settings, access roles, enhanced measurement, data redaction, cross-domain settings, and that Google Signals, ads personalization, and advertising links are off unless separately approved. Do not forward raw URLs, referrers, campaign values, form or prompt content, or user IDs. Validate allowed CTA events with synthetic data, GA4 DebugView, and browser network inspection. A CTA click is not an App Store download.
+
+## Rollback
+
+Create a corrective commit on current main that restores only the affected behavior from the preceding production revision. Preserve GA4 disablement, website privacy disclosures, and the three-edition Library classification. Validate the correction and verify its GitHub Pages build and live routes.

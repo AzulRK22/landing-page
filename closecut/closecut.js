@@ -3,7 +3,7 @@
  */
 const CLOSECUT_RELEASE = {
   state: "live",
-  version15Available: false,
+  version15Available: true,
   appStoreURL: "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB"
 };
 document.documentElement.classList.add("js");
@@ -30,7 +30,9 @@ document.documentElement.classList.add("js");
   }
 
   function applyReleaseState(release = CLOSECUT_RELEASE) {
-    let copy = RELEASE_COPY.live;
+    let copy = release.version15Available
+      ? { ...RELEASE_COPY.live, status: "CloseCut 1.5 is available on the App Store." }
+      : RELEASE_COPY.live;
     const validAppStoreURL = /^https:\/\/apps\.apple\.com\//.test(release.appStoreURL || "");
     const useAppStore = validAppStoreURL;
     const scriptURL = document.querySelector('script[src$="closecut.js"]')?.src;
