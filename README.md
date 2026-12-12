@@ -154,7 +154,7 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root.
 Refresh the browser after saving changes; there is no build step.
 
 * Marketing: `/closecut/`, `/closecut/es/`, `/closecut/pt-br/`
-* Guides: `/closecut/movie-journal/` (includes the prompt tool), `/closecut/movie-night/`
+* Guides: `/closecut/movie-journal/` (includes the private first-memory demo) and `/closecut/movie-night/`, with matching routes under `/closecut/es/` and `/closecut/pt-br/`.
 * Support: `/closecut/support/`
 
 This deployment contains public artwork only. Preview query parameters do not activate content.

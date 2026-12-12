@@ -309,3 +309,47 @@ body.closecut-legal::before { display: none; }
 @media (max-width: 620px) {
   .js .marketing-nav { max-height: calc(100dvh - 64px); }
 }
+
+/* Shared navigation for localized CloseCut pages. */
+[data-closecut-nav] .marketing-nav { gap: clamp(.65rem, 1.7vw, 1.3rem); }
+[data-closecut-nav] .marketing-nav summary { min-height: 44px; display: flex; align-items: center; gap: .35rem; cursor: pointer; color: var(--cc-muted); font-size: .78rem; }
+[data-closecut-nav] .marketing-nav summary::after { content: "▾"; }
+[data-closecut-nav] .marketing-nav summary::-webkit-details-marker { display: none; }
+[data-closecut-nav] .nav-guides { position: relative; }
+[data-closecut-nav] .nav-guide-links { position: absolute; inset: 100% auto auto 0; min-width: 14rem; padding: .35rem .6rem; background: #111013; border: 1px solid var(--cc-border-dark); border-radius: .6rem; }
+[data-closecut-nav] .nav-guide-links a { display: flex; }
+[data-closecut-nav] .nav-languages { display: flex; gap: .4rem; }
+[data-closecut-nav] .nav-languages a { justify-content: center; min-width: 32px; }
+[data-closecut-nav] [aria-current], [data-closecut-nav] .nav-guides:has([aria-current]) summary { color: var(--cc-white); text-decoration: underline; text-underline-offset: .35em; }
+[data-closecut-nav] :focus-visible, .reader-tool :focus-visible, .guide-breadcrumb :focus-visible { outline: 2px solid #b69aff; outline-offset: 3px; }
+#features, #guides { scroll-margin-top: 90px; }
+.guide-breadcrumb ol { display: flex; list-style: none; flex-wrap: wrap; gap: .45rem; padding: 1rem 0 0; margin: 0; font-size: .85rem; }
+.guide-breadcrumb li + li::before { content: "/"; margin-inline-end: .45rem; color: var(--cc-muted); }
+.guide-breadcrumb a { text-decoration: underline; text-underline-offset: .2em; }
+.reader-tool [hidden], .reader-tool[hidden] { display: none; }
+.reader-tool label { display: block; font-weight: 650; margin-top: 1rem; }
+.reader-tool input, .reader-tool textarea, .reader-tool select { display: block; width: 100%; max-width: 100%; min-height: 44px; margin: .35rem 0 0; padding: .65rem; font: inherit; color: var(--cc-white); background: #16131d; border: 1px solid #75658f; border-radius: .45rem; }
+.reader-tool textarea { resize: vertical; }
+.reader-tool .memory-preview { display: block; min-height: 0; padding: 1rem; margin: .4rem 0 1rem; border-inline-start: 3px solid #a780ff; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reader-tool #memory-prompt { margin: .85rem 0; }
+.reader-tool .button-row { flex-wrap: wrap; }
+.reader-tool [role="status"]:empty { margin: 0; }
+@media (max-width: 960px) {
+  .js [data-closecut-nav] .marketing-nav { inset-block-start: 72px; gap: 0; }
+  [data-closecut-nav] .nav-guide-links { position: static; min-width: 0; padding: 0 .65rem; border: 0; }
+  [data-closecut-nav] .marketing-nav summary { padding-inline: .5rem; border-bottom: 1px solid var(--cc-border-dark); }
+  [data-closecut-nav] .nav-languages a { min-width: 44px; }
+}
+@media (max-width: 620px) { .js [data-closecut-nav] .marketing-nav { inset-block-start: 64px; } }
+
+/* Let localized copy shrink inside grid tracks instead of clipping at the gutter. */
+.closecut-site .hero > *,
+.closecut-site .product-section > *,
+.closecut-site .product-grid > *,
+.closecut-site .social-section > *,
+.closecut-site .privacy-editorial > * { min-inline-size: 0; }
+
+@media (max-width: 620px) {
+  .closecut-site :is(h1, h2, h3) { overflow-wrap: anywhere; }
+  html[lang="es-MX"] .closecut-site .hero h1 { font-size: clamp(2.15rem, 10.5vw, 3.2rem); }
+}

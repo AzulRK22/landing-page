@@ -149,16 +149,22 @@ const marketingLocales = new Map([
   ["es-MX", "https://www.azulrk.com/closecut/es/"],
   ["pt-BR", "https://www.azulrk.com/closecut/pt-br/"],
 ]);
-for (const [locale, canonical] of marketingLocales) {
-  const relative = canonicals.get(canonical);
-  const document = relative && fs.readFileSync(path.join(root, relative), "utf8");
-  if (!document?.includes(`<html lang="${locale}">`)) {
-    errors.push(`${canonical}: missing self-canonical marketing page for ${locale}`);
-    continue;
-  }
-  for (const [language, url] of [...marketingLocales, ["x-default", marketingLocales.get("en-US")]]) {
-    if (!document.includes(`rel="alternate" hreflang="${language}" href="${url}"`)) {
-      errors.push(`${relative}: missing alternate ${language}`);
+for (const section of ["", "movie-journal/", "movie-night/", "library/", "support/"]) {
+  for (const [locale, homepage] of marketingLocales) {
+    const canonical = homepage + section;
+    const relative = canonicals.get(canonical);
+    const document = relative && fs.readFileSync(path.join(root, relative), "utf8");
+    if (!document?.includes(`<html lang="${locale}">`)) {
+      errors.push(`${canonical}: missing self-canonical page for ${locale}`);
+      continue;
+    }
+    for (const [language, url] of [...marketingLocales, ["x-default", marketingLocales.get("en-US")]]) {
+      if (!document.includes(`rel="alternate" hreflang="${language}" href="${url}${section}"`)) {
+        errors.push(`${relative}: missing alternate ${language}`);
+      }
+    }
+    if (count(document, /data-closecut-nav/g) !== 1 || count(document, /id="marketing-nav"/g) !== 1) {
+      errors.push(`${relative}: expected one shared CloseCut navigation`);
     }
   }
 }

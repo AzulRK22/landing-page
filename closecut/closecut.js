@@ -1,122 +1,92 @@
-/*
- * Canonical public release configuration.
- */
+/* Canonical public release configuration. Visible copy is localized in HTML. */
 const CLOSECUT_RELEASE = {
   state: "live",
   version15Available: true,
-  appStoreURL: "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB"
+  appStoreURL: "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB",
 };
 document.documentElement.classList.add("js");
 
-(function () {
-  const RELEASE_COPY = {
-    live: {
-      eyebrow: "Now on the App Store",
-      status: "CloseCut is available on the App Store.",
-      supporting: "",
-      cta: "Download on the App Store",
-      finalEyebrow: "On the App Store",
-      finalTitle: "Make your watch history worth remembering.",
-      finalBody: "Start your private movie and series journal.",
-      faq: "Yes. CloseCut is available on the App Store.",
-    },
+(() => {
+  const labels = {
+    en: ["Check availability", "Visit Support for current availability."],
+    es: ["Consultar disponibilidad", "Consulta Soporte para conocer la disponibilidad."],
+    pt: ["Consultar disponibilidade", "Consulte o Suporte para saber a disponibilidade."],
   };
-
-  function setText(selector, value) {
-    document.querySelectorAll(selector).forEach((element) => {
-      element.textContent = value;
-      element.hidden = !value;
-    });
-  }
+  const [fallbackCTA, fallbackStatus] = labels[document.documentElement.lang.slice(0, 2)] || labels.en;
+  const header = document.querySelector("[data-closecut-nav]");
 
   function applyReleaseState(release = CLOSECUT_RELEASE) {
-    let copy = release.version15Available
-      ? { ...RELEASE_COPY.live, status: "CloseCut 1.5 is available on the App Store." }
-      : RELEASE_COPY.live;
-    const validAppStoreURL = /^https:\/\/apps\.apple\.com\//.test(release.appStoreURL || "");
-    const useAppStore = validAppStoreURL;
-    const scriptURL = document.querySelector('script[src$="closecut.js"]')?.src;
-    const supportURL = scriptURL ? new URL("support/", scriptURL).href : "support/";
-    if (release.state === "live" && !validAppStoreURL) {
-      copy = {
-        eyebrow: "Release update",
-        status: "CloseCut is preparing for public release.",
-        supporting: "",
-        cta: "Check availability",
-        finalEyebrow: "Release update",
-        finalTitle: "CloseCut is preparing for public release.",
-        finalBody: "Visit Support for current availability.",
-        faq: "CloseCut is preparing for public release. Visit Support for current availability.",
-      };
-    }
-
-    setText("[data-release-eyebrow]", copy.eyebrow);
-    setText("[data-release-status]", copy.status);
-    setText("[data-release-supporting]", copy.supporting);
-    setText("[data-release-final-eyebrow]", copy.finalEyebrow);
-    setText("[data-release-final-title]", copy.finalTitle);
-    setText("[data-release-final-body]", copy.finalBody);
-    setText("[data-release-faq]", copy.faq);
-    document.querySelectorAll("[data-release-cta]").forEach((link) => {
-      link.textContent = useAppStore ? copy.cta : "Check availability";
-      link.href = useAppStore ? release.appStoreURL : supportURL;
-      if (useAppStore) {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      } else {
-        link.removeAttribute("target");
-        link.removeAttribute("rel");
-      }
-      link.dataset.releaseDestination = useAppStore ? "app-store" : "support";
+    const available = release.state === "live" && /^https:\/\/apps\.apple\.com\//.test(release.appStoreURL || "");
+    const support = header?.querySelector("[data-nav-support]")?.href;
+    document.querySelectorAll("[data-release-cta], a[href*='apps.apple.com/mx/app/closecut-journal/id6786807402']").forEach((link) => {
+      link.dataset.liveLabel ??= link.textContent.trim();
+      link.textContent = available ? link.dataset.liveLabel : fallbackCTA;
+      link.href = available ? release.appStoreURL : support || "/closecut/support/";
+    });
+    document.querySelectorAll("[data-release-status], [data-release-faq]").forEach((element) => {
+      element.dataset.liveLabel ??= element.textContent.trim();
+      const current = element.matches("[data-release-status]") ? release.version15Available : true;
+      element.textContent = available && current ? element.dataset.liveLabel : fallbackStatus;
     });
   }
 
   applyReleaseState();
   window.CloseCutRelease = { apply: applyReleaseState };
 
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-release-cta]");
-    if (!link || link.dataset.releaseDestination !== "app-store") return;
-    window.closeCutAnalytics?.track?.("app_store_cta_click", {
-      location: link.dataset.ctaLocation || "unknown",
-      release_state: CLOSECUT_RELEASE.state,
+  const toggle = header?.querySelector(".marketing-nav-toggle");
+  const nav = header?.querySelector(".marketing-nav");
+  const guides = nav?.querySelector("details");
+  if (toggle && nav && guides) {
+    const label = toggle.querySelector(".sr-only");
+    function setMenu(open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
+      nav.classList.toggle("open", open);
+      if (!open) guides.open = false;
+    }
+
+    toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (!link) return;
+      const destination = new URL(link.href);
+      if (destination.pathname === location.pathname && destination.hash) {
+        const section = document.getElementById(destination.hash.slice(1));
+        if (section) {
+          section.tabIndex = -1;
+          section.focus({ preventScroll: true });
+        }
+      }
+      setMenu(false);
     });
-  });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (guides.open && guides.contains(document.activeElement)) {
+        guides.open = false;
+        guides.querySelector("summary").focus();
+      } else if (nav.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!header.contains(event.target)) setMenu(false);
+    });
+    header.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+    });
+    window.matchMedia("(min-width: 961px)").addEventListener?.("change", () => setMenu(false));
+    window.addEventListener("pageshow", () => setMenu(false));
+  }
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  const toggle = document.querySelector(".marketing-nav-toggle");
-  const nav = document.getElementById("marketing-nav");
-  const toggleLabel = toggle?.querySelector(".sr-only");
-
-  function closeNavigation() {
-    toggle?.setAttribute("aria-expanded", "false");
-    nav?.classList.remove("open");
-    if (toggleLabel) toggleLabel.textContent = "Open navigation";
-  }
-
-  toggle?.addEventListener("click", () => {
-    const willOpen = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(willOpen));
-    nav?.classList.toggle("open", willOpen);
-    if (toggleLabel) toggleLabel.textContent = willOpen ? "Close navigation" : "Open navigation";
-  });
-  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNavigation));
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
-      closeNavigation();
-      toggle.focus();
-    }
-  });
-  window.matchMedia("(min-width: 961px)").addEventListener?.("change", (event) => { if (event.matches) closeNavigation(); });
-
   const reveals = document.querySelectorAll(".reveal");
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
     reveals.forEach((element) => element.classList.add("visible"));
     return;
   }
-
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -126,30 +96,4 @@ document.documentElement.classList.add("js");
     });
   }, { rootMargin: "0px 0px -8%", threshold: .08 });
   reveals.forEach((element) => observer.observe(element));
-})();
-
-(function () {
-  const eventNames = {
-    "privacy-link": "privacy_link_click",
-    "support-link": "support_link_click",
-    "explore-cta": "explore_closecut_click",
-  };
-  document.addEventListener("click", (event) => {
-    const element = event.target.closest("[data-analytics]");
-    const eventName = eventNames[element?.dataset.analytics];
-    if (!eventName) return;
-    window.closeCutAnalytics?.track?.(eventName, {
-      release_state: CLOSECUT_RELEASE.state,
-      location: element.dataset.analyticsLocation || "unknown",
-    });
-  });
-  document.querySelectorAll(".faq-list details").forEach((details) => {
-    details.addEventListener("toggle", () => {
-      if (!details.open) return;
-      window.closeCutAnalytics?.track?.("faq_open", {
-        release_state: CLOSECUT_RELEASE.state,
-        location: details.querySelector("summary")?.dataset.qa || "unknown",
-      });
-    });
-  });
 })();

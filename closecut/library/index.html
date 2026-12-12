@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
     <meta charset="utf-8" />
@@ -8,7 +8,7 @@
     <title>CloseCut Library — The Books Behind the Product</title>
 
     <meta name="description"
-        content="Explore the canonical product, experience, engineering, platform, quality, and brand books behind CloseCut." />
+        content="Explore the public experience design, engineering architecture, and release operations books behind CloseCut." />
 
     <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#000000" />
@@ -17,7 +17,7 @@
     <meta property="og:site_name" content="CloseCut" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="CloseCut Library — The Books Behind the Product" />
-    <meta property="og:description" content="Explore the canonical product, experience, engineering, platform, quality, and brand books behind CloseCut." />
+    <meta property="og:description" content="Explore the public experience design, engineering architecture, and release operations books behind CloseCut." />
     <meta property="og:url" content="https://www.azulrk.com/closecut/library/" />
     <meta property="og:image" content="https://www.azulrk.com/closecut/assets/social/closecut-og.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,39 +30,32 @@
     <link rel="stylesheet" href="../../assets/css/base.css" />
     <link rel="stylesheet" href="../closecut.css" />
     <link rel="stylesheet" href="library.css" />
+  <link rel="alternate" hreflang="en-US" href="https://www.azulrk.com/closecut/library/" />
+  <link rel="alternate" hreflang="es-MX" href="https://www.azulrk.com/closecut/es/library/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://www.azulrk.com/closecut/pt-br/library/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.azulrk.com/closecut/library/" />
 </head>
 
 <body class="closecut-site library-site">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="marketing-header" data-header>
-        <div class="marketing-nav-shell">
-            <a class="brand" href="../" aria-label="CloseCut home">
-                <img src="../../images/CloseCut/final%20icon%20closecut.webp" alt="" width="36" height="36" />
-                <span>CloseCut</span>
-            </a>
-
-            <button class="marketing-nav-toggle" type="button" aria-expanded="false" aria-controls="marketing-nav">
-                <span></span>
-                <span></span>
-                <span class="sr-only">Open navigation</span>
-            </button>
-
-            <nav id="marketing-nav" class="marketing-nav" aria-label="CloseCut navigation">
-                <a href="../">Home</a>
-                <a href="../#features">Features</a>
-                <a href="./" aria-current="page">Library</a>
-                <a href="../privacy/">Privacy</a>
-                <a href="../terms/">Terms</a>
-                <a href="../support/">Support</a>
-                <a href="../../index.html" class="nav-secondary">Portfolio</a>
-                <a href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" class="nav-cta"
-                    data-release-cta data-cta-location="library-navigation">
-                    Download on the App Store
-                </a>
-            </nav>
-        </div>
-    </header>
+    <header class="marketing-header" data-closecut-nav>
+    <div class="marketing-nav-shell">
+      <a class="brand" href="/closecut/"><img src="/images/CloseCut/final%20icon%20closecut.webp" alt="" width="36" height="36" /><span>CloseCut</span></a>
+      <button class="marketing-nav-toggle" type="button" aria-expanded="false" aria-controls="marketing-nav"
+        data-open-label="Open navigation" data-close-label="Close navigation"><span></span><span></span><span class="sr-only">Open navigation</span></button>
+      <nav id="marketing-nav" class="marketing-nav" aria-label="CloseCut navigation">
+        <a href="/closecut/#features">Features</a>
+        <details class="nav-guides"><summary>Guides</summary>
+          <div class="nav-guide-links"><a href="/closecut/movie-journal/">Movie journal</a><a href="/closecut/movie-night/">Movie night</a></div>
+        </details>
+        <a href="/closecut/library/" aria-current="page" >Library</a>
+        <a href="/closecut/support/" data-nav-support>Support</a>
+        <div class="nav-languages" role="group" aria-label="Language"><a href="/closecut/library/" lang="en-US" hreflang="en-US" aria-label="English" aria-current="true">EN</a><a href="/closecut/es/library/" lang="es-MX" hreflang="es-MX" aria-label="Español (México)">ES</a><a href="/closecut/pt-br/library/" lang="pt-BR" hreflang="pt-BR" aria-label="Português (Brasil)">PT-BR</a></div>
+        <a href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" class="nav-cta" data-release-cta>Download on the App Store</a>
+      </nav>
+    </div>
+  </header>
 
     <main id="main">
         <section class="library-hero marketing-container">
@@ -152,21 +145,12 @@
         </section>
     </main>
 
-    <footer class="library-footer">
-        <div class="marketing-container library-footer-inner">
-            <div>
-                <strong>CloseCut Library</strong>
-                <p>The canonical books behind the product.</p>
-            </div>
-
-            <nav aria-label="Library footer">
-                <a href="../">CloseCut</a>
-                <a href="../privacy/">Privacy</a>
-                <a href="../support/">Support</a>
-                <a href="../../index.html">Portfolio</a>
-            </nav>
-        </div>
-    </footer>
+    <footer class="marketing-footer">
+    <nav class="marketing-container journey-nav" aria-label="Footer links">
+      <a href="/closecut/">CloseCut</a> <a href="/closecut/privacy/">Privacy</a> <a href="/closecut/terms/" hreflang="en-US">Terms</a>
+      <a href="/closecut/support/">Support</a> <a href="/" hreflang="en-US">Portfolio</a>
+    </nav>
+  </footer>
 
     <script src="../closecut.js"></script>
     <script src="library.js"></script>

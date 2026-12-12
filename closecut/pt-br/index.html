@@ -3,60 +3,362 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Diário privado de filmes e séries | CloseCut</title>
-  <meta name="description" content="CloseCut 1.5: diário privado, busca aprimorada e círculos para compartilhar por escolha." />
+  <title>CloseCut — Diário privado de filmes e séries</title>
+  <meta name="description" content="Lembre-se do que assistiu, entenda seu gosto e escolha o que ver com o CloseCut 1.5." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://www.azulrk.com/closecut/pt-br/" />
   <link rel="alternate" hreflang="en-US" href="https://www.azulrk.com/closecut/" />
   <link rel="alternate" hreflang="es-MX" href="https://www.azulrk.com/closecut/es/" />
   <link rel="alternate" hreflang="pt-BR" href="https://www.azulrk.com/closecut/pt-br/" />
   <link rel="alternate" hreflang="x-default" href="https://www.azulrk.com/closecut/" />
-  <meta property="og:title" content="Diário privado de filmes e séries | CloseCut" />
-  <meta property="og:description" content="CloseCut 1.5: diário privado, busca aprimorada e círculos para compartilhar por escolha." />
+  <meta property="og:title" content="CloseCut — Diário privado de filmes e séries" />
+  <meta property="og:description" content="Lembre-se do que assistiu, entenda seu gosto e escolha o que ver com o CloseCut 1.5." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.azulrk.com/closecut/pt-br/" />
   <meta property="og:image" content="https://www.azulrk.com/closecut/assets/social/closecut-og.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="../../images/CloseCut/final%20icon%20closecut.webp" type="image/webp" />
-  <link rel="stylesheet" href="../../assets/css/base.css" />
-  <link rel="stylesheet" href="../closecut.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://www.azulrk.com/closecut/pt-br/", "name": "Diário privado de filmes e séries", "description": "CloseCut 1.5: diário privado, busca aprimorada e círculos para compartilhar por escolha.", "inLanguage": "pt-BR", "about": {"@type": "MobileApplication", "name": "CloseCut Journal", "softwareVersion": "1.5", "operatingSystem": "iOS", "downloadUrl": "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB"}}</script>
+  <link rel="icon" href="/images/CloseCut/final%20icon%20closecut.webp" type="image/webp" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/closecut/closecut.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "url": "https://www.azulrk.com/closecut/pt-br/", "inLanguage": "pt-BR", "name": "CloseCut Journal", "description": "Lembre-se do que assistiu, entenda seu gosto e escolha o que ver com o CloseCut 1.5.", "softwareVersion": "1.5", "operatingSystem": "iOS", "downloadUrl": "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB", "applicationCategory": "EntertainmentApplication"}</script>
 </head>
 <body class="closecut-site">
   <a class="skip-link" href="#main">Ir para o conteúdo</a>
-  <header class="marketing-header"><div class="marketing-nav-shell"><a class="brand" href="../" aria-label="Página do CloseCut em inglês">CloseCut</a></div></header>
-  <main id="main" class="marketing-container reader-landing">
-    <div class="locale-bar"><nav class="locale-links" aria-label="Idioma"><a lang="en-US" hreflang="en-US" href="../" data-grow-event="language_select" data-grow-location="en-US">English</a> <a lang="es-MX" hreflang="es-MX" href="../es/" data-grow-event="language_select" data-grow-location="es-MX">Español (México)</a> <a lang="pt-BR" hreflang="pt-BR" href="../pt-br/" aria-current="page">Português (Brasil)</a></nav></div>
-    <section class="hero">
-      <div class="hero-copy"><h1>Mais do que notas.</h1><p class="hero-lede">Lembre-se do que assistiu. Entenda seu gosto. Escolha com mais facilidade o que ver a seguir.</p><div class="button-row"><a class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-grow-event="app_store_cta_click" data-grow-location="pt-br-hero">Baixar na App Store</a></div></div>
-      <figure class="hero-device feature-art feature-art-full">
+  <header class="marketing-header" data-closecut-nav>
+    <div class="marketing-nav-shell">
+      <a class="brand" href="/closecut/pt-br/" aria-current="page"><img src="/images/CloseCut/final%20icon%20closecut.webp" alt="" width="36" height="36" /><span>CloseCut</span></a>
+      <button class="marketing-nav-toggle" type="button" aria-expanded="false" aria-controls="marketing-nav"
+        data-open-label="Abrir navegação" data-close-label="Fechar navegação"><span></span><span></span><span class="sr-only">Abrir navegação</span></button>
+      <nav id="marketing-nav" class="marketing-nav" aria-label="Navegação do CloseCut">
+        <a href="/closecut/pt-br/#features">Recursos</a>
+        <details class="nav-guides"><summary>Guias</summary>
+          <div class="nav-guide-links"><a href="/closecut/pt-br/movie-journal/">Diário de filmes</a><a href="/closecut/pt-br/movie-night/">Noite de cinema</a></div>
+        </details>
+        <a href="/closecut/pt-br/library/">Biblioteca</a>
+        <a href="/closecut/pt-br/support/" data-nav-support>Suporte</a>
+        <div class="nav-languages" role="group" aria-label="Idioma"><a href="/closecut/" lang="en-US" hreflang="en-US" aria-label="English">EN</a><a href="/closecut/es/" lang="es-MX" hreflang="es-MX" aria-label="Español (México)">ES</a><a href="/closecut/pt-br/" lang="pt-BR" hreflang="pt-BR" aria-label="Português (Brasil)" aria-current="true">PT-BR</a></div>
+        <a href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" class="nav-cta" data-release-cta>Baixar na App Store</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero marketing-container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy reveal">
+        <div class="product-lockup"><img src="/images/CloseCut/final%20icon%20closecut.webp" alt="Ícone do CloseCut"
+            width="64" height="64" /><span>CloseCut: Diário de filmes</span></div>
+        <p class="eyebrow">Diário privado de filmes e séries</p>
+        <h1 id="hero-title">Mais do que notas.</h1>
+        <p class="hero-lede">Lembre-se do que assistiu. Entenda seu gosto. Escolha o que ver a seguir com um diário privado de filmes e séries.</p>
+        <div class="button-row"><a class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta
+            data-cta-location="hero-primary">Baixar na App Store</a><a
+            class="button button-quiet" href="#features" data-analytics="explore-cta"
+            data-analytics-location="hero-secondary">Explore o CloseCut</a></div>
+        <p class="fine-print"><span data-release-status>O CloseCut 1.5 está disponível na App Store.</span></p>
+      </div>
+      <figure class="hero-device feature-art feature-art-full reveal">
         <div class="release-art release-art-hero">
-          <img src="../assets/screenshots/v1.5/journal-duo-pt-br-960.webp" srcset="../assets/screenshots/v1.5/journal-duo-pt-br-480.webp 480w, ../assets/screenshots/v1.5/journal-duo-pt-br-960.webp 960w" sizes="(max-width: 432px) calc(100vw - 32px), (max-width: 960px) 400px, 36vw" width="960" height="1365" alt="Composição do diário do CloseCut em português do Brasil" fetchpriority="high" />
+          <img src="/closecut/assets/screenshots/v1.5/journal-duo-pt-br-960.webp" srcset="/closecut/assets/screenshots/v1.5/journal-duo-pt-br-480.webp 480w, /closecut/assets/screenshots/v1.5/journal-duo-pt-br-960.webp 960w" sizes="(max-width: 432px) calc(100vw - 32px), (max-width: 960px) 400px, 36vw" width="960" height="1365"
+          alt="Diário do CloseCut em português do Brasil, com lembranças recentes" fetchpriority="high" />
         </div>
-        <figcaption>Diário do CloseCut em português do Brasil</figcaption>
+        <figcaption>Seu histórico privado, pronto para revisitar.</figcaption>
       </figure>
     </section>
-    <div class="reader-prose">
-      <section><h2>Novidades do CloseCut 1.5</h2><p>O CloseCut 1.5 melhora a descoberta e a busca de filmes e séries, renova o diário e a biblioteca e facilita encontrar os títulos compartilhados, os comentários e as atividades dos seus Círculos. Também melhora a organização de planos para assistir em companhia.</p></section>
-      <div aria-label="Quatro formas de aproveitar o que você assiste">
-        <section><h2>Relembre</h2><p>Registre a data, uma cena ou o que você sentiu. Com o Quick Add, você pode anotar algo que assistiu há tempos mesmo sem lembrar o dia exato.</p></section>
-        <section><h2>Descubra e escolha</h2><p>Busque filmes e séries, salve o que quer assistir e use o QuickPick para receber uma sugestão baseada no seu diário.</p></section>
-        <section><h2>Compartilhe e planeje</h2><p>Combine uma noite de cinema com seus Círculos. Ter um plano em comum não torna seu diário pessoal público.</p></section>
-        <section><h2>Reflita</h2><p>Perceba padrões nas suas memórias e revisite os melhores momentos em um resumo visual.</p></section>
+
+    <section class="also-section marketing-container" aria-labelledby="release-15-title">
+      <div class="also-inner reveal">
+        <h2 id="release-15-title">Novidades do CloseCut 1.5</h2>
+        <p>O Diário e a área Descobrir ganharam um novo visual, recomendações melhores e uma busca mais prática. A Biblioteca renovada e os detalhes de Seu gosto facilitam revisitar o que você assistiu.</p>
+        <p>Nos Círculos privados, ficou mais fácil encontrar títulos compartilhados, comentários, reações e atividades dos participantes. Os planos e o Battle oferecem mais maneiras de decidir o que assistir em grupo.</p>
       </div>
-      <section><h2>Perguntas frequentes</h2>
-          <details><summary>Dá para assistir a filmes no CloseCut?</summary><p>Não. O CloseCut é um diário e ajuda você a escolher o que assistir; não é um serviço de streaming.</p></details>
-          <details><summary>Meu diário é público?</summary><p>Não. Suas memórias são privadas por padrão.</p></details>
-          <details><summary>Em quais idiomas o app está disponível?</summary><p>O app está disponível em português do Brasil, inglês e espanhol do México. Confira a compatibilidade na App Store.</p></details>
-      </section>
-      <a class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-grow-event="app_store_cta_click" data-grow-location="pt-br-footer">Baixar na App Store</a>
-    </div>
-  <section aria-labelledby="website-privacy">
-      <h2 id="website-privacy">Privacidade do site</h2>
-      <p>O site do CloseCut e o portfólio não usam análise de tráfego nem cookies de análise. Parâmetros de campanha e textos do gerador de ideias não são enviados a um provedor de análise. O GitHub Pages hospeda estas páginas e pode processar dados de conexão, como o endereço IP, para fornecer e proteger o site. Provedores de fontes e ícones recebem dados de conexão ao fornecer esses recursos. Ao abrir links para outros serviços, aplicam-se as políticas deles.</p>
     </section>
+
+    <nav class="marketing-container journey-nav" aria-label="Recursos">
+      <a href="#features">Relembre</a><a href="#decide">Descubra e escolha</a>
+      <a href="#share">Compartilhe e planeje</a><a href="#reflect">Reflita</a>
+    </nav>
+
+    <section class="problem-section" aria-labelledby="problem-title">
+      <div class="marketing-container problem-inner reveal">
+        <p class="eyebrow">Um espaço tranquilo para o seu gosto</p>
+        <h2 id="problem-title">Uma nota guarda a pontuação.<br />Um diário guarda <em>o que você viveu.</em></h2>
+        <p>Muitos apps se concentram em notas, resenhas e publicações. O CloseCut se concentra no que um filme ou uma série significou para você e no que vale lembrar.</p>
+      </div>
+    </section>
+
+    <div id="features">
+      <p class="marketing-container honest-note">As capturas de recursos a seguir mostram a interface em inglês.</p>
+      <section class="product-section marketing-container" aria-labelledby="journal-title">
+        <div class="section-copy reveal">
+          <p class="eyebrow">Relembre · Diário</p>
+          <h2 id="journal-title">Guarde o clima, o momento e o significado.</h2>
+          <p>Os detalhes de cada registro reúnem o que tornou aquele título especial: a lembrança, o momento marcante, sua opinião, o que sentiu e o contexto da sessão.</p>
+          <ul class="feature-list">
+            <li>Humor, notas e contexto</li>
+            <li>Guarde o momento nos detalhes do registro</li>
+            <li>Histórico pessoal salvo primeiro no dispositivo</li>
+          </ul>
+        </div>
+        <figure class="product-shot feature-art feature-art-crop feature-art-entry reveal">
+          <div class="release-art release-art-pair">
+            <img src="/closecut/assets/screenshots/v1.5/journal.webp" width="600" height="1304"
+            alt="Diário com lembranças recentes e coleção de pôsteres" loading="lazy" decoding="async" />
+            <img src="/closecut/assets/screenshots/v1.5/memory-detail.webp" width="600" height="1304"
+            alt="Detalhes da lembrança no modo escuro, com contexto e notas" loading="lazy" decoding="async" />
+          </div>
+        </figure>
+      </section>
+
+      <section class="product-section product-section-alt feature-showcase" aria-labelledby="quick-add-title">
+        <div class="marketing-container product-grid">
+          <figure class="product-shot feature-art feature-art-crop reveal">
+            <div class="feature-art-shell">
+              <picture>
+                <source media="(max-width: 720px)" srcset="/closecut/assets/screenshots/quick-add-mobile.webp" /><img
+                  src="/closecut/assets/screenshots/quick-add.webp"
+                  alt="Registro rápido com opções de data e reação"
+                  width="883" height="1920" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+          </figure>
+          <div class="section-copy reveal">
+            <p class="eyebrow">Registro rápido</p>
+            <h2 id="quick-add-title">Adicione o que já assistiu em segundos.</h2>
+            <p>Seu histórico não começou quando você instalou o app. Busque um filme ou uma série, escolha uma data aproximada, registre uma reação se quiser e complete a lembrança depois.</p>
+            <div class="feature-notes">
+              <article><strong>Escolha o momento</strong><span>Há pouco tempo, neste ano, há muito tempo ou em uma data que você não lembra.</span></article>
+              <article><strong>Comece pelo básico</strong><span>Uma data e uma reação bastam para começar.</span></article>
+              <article><strong>Volte quando quiser</strong><span>Complete as notas, citações, emoções e o contexto depois.</span></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-section marketing-container" aria-labelledby="timeline-title">
+        <div class="section-copy reveal">
+          <p class="eyebrow">Encontre e revisite</p>
+          <h2 id="timeline-title">Busque, filtre e volte a qualquer lembrança.</h2>
+          <p>A Biblioteca reúne os registros do Diário em uma só tela com busca e filtros por tipo, favoritos, compartilhados e data.</p>
+        </div>
+        <figure class="product-shot feature-art feature-art-crop reveal">
+          <div class="release-art">
+            <img src="/closecut/assets/screenshots/v1.5/library.webp" width="600" height="1304"
+            alt="Biblioteca com busca, filtros e títulos salvos" loading="lazy" decoding="async" />
+          </div>
+        </figure>
+      </section>
+
+      <section class="product-section product-section-alt feature-showcase" id="decide" aria-labelledby="quickpick-title">
+        <div class="marketing-container product-grid">
+          <figure class="product-shot feature-art feature-art-crop reveal">
+            <div class="release-art">
+              <img src="/closecut/assets/screenshots/v1.5/discover.webp" width="600" height="1304"
+              alt="Descobrir com sugestões e pôsteres de filmes e séries" loading="lazy" decoding="async" />
+            </div>
+          </figure>
+          <div class="section-copy reveal">
+            <p class="eyebrow">Descubra e escolha · QuickPick</p>
+            <h2 id="quickpick-title">Uma sugestão com um motivo claro.</h2>
+            <p>Encontre filmes e séries em Descobrir, salve na sua lista ou deixe o QuickPick reduzir as opções com pistas do seu Diário.</p>
+            <div class="feature-notes">
+              <article><strong>Entenda a sugestão</strong><span>Veja quais pistas sobre seu gosto fizeram o título se destacar.</span></article>
+              <article><strong>Uma opção de cada vez</strong><span>Sem uma lista infinita de recomendações.</span></article>
+              <article><strong>Você decide</strong><span>Salve, marque como assistida, descarte ou peça outra opção.</span></article>
+            </div>
+            <p class="honest-note">O QuickPick precisa de pelo menos três registros elegíveis e fica mais útil conforme seu histórico cresce.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-section marketing-container" aria-labelledby="battle-title">
+        <div class="section-copy reveal">
+          <p class="eyebrow">Decida do seu jeito</p>
+          <h2 id="battle-title">Escolha do jeito que combina com o momento.</h2>
+          <p>Use uma escolha guiada ou jogue por turnos com Pass &amp; Play em um só dispositivo.</p>
+          <ul class="feature-list">
+            <li>Escolha por mim</li>
+            <li>Pass &amp; Play</li>
+            <li>O Circle Battle usa títulos compartilhados elegíveis</li>
+          </ul>
+        </div>
+        <figure class="product-shot feature-art feature-art-crop reveal">
+          <div class="release-art">
+            <img src="/closecut/assets/screenshots/v1.5/battle-duo.webp" width="600" height="853"
+            alt="Battle com modos, lista curta e duelo de títulos" loading="lazy" decoding="async" />
+          </div>
+        </figure>
+      </section>
+    </div>
+
+    <section class="social-section marketing-container" id="share" aria-labelledby="circles-title">
+      <div class="section-copy reveal">
+        <p class="eyebrow">Compartilhe e planeje · Círculos</p>
+        <h2 id="circles-title">Transforme uma escolha em um plano.</h2>
+        <p>Use os planos para combinar um título e um horário com seus convidados, sem abrir seu Diário privado.</p>
+        <ul class="feature-list">
+          <li>Círculos privados com acesso por participação</li>
+          <li>Compartilhe títulos selecionados, comente e reaja dentro do Círculo.</li>
+          <li>Veja na atividade do Círculo quem entrou ou saiu.</li>
+          <li>Planos propostos, pendentes, confirmados e com acompanhamento</li>
+          <li>Lembretes locais para seus planos</li>
+        </ul>
+
+      </div>
+      <figure class="product-shot feature-art feature-art-crop reveal">
+        <div class="release-art release-art-pair">
+          <img src="/closecut/assets/screenshots/v1.5/circles.webp" width="600" height="1304"
+          alt="Círculo com títulos compartilhados e um plano" loading="lazy" decoding="async" />
+          <img src="/closecut/assets/screenshots/v1.5/watch-plans.webp" width="600" height="1304"
+          alt="Plano com título, horário e opções de confirmação" loading="lazy" decoding="async" />
+        </div>
+      </figure>
+    </section>
+
+    <section class="product-section product-section-alt feature-showcase" id="reflect" aria-labelledby="insights-title">
+      <div class="marketing-container product-grid">
+        <figure class="product-shot feature-art feature-art-crop reveal">
+          <div class="release-art release-art-pair">
+            <img src="/closecut/assets/screenshots/v1.5/insights.webp" width="600" height="1304"
+            alt="Seu gosto no modo escuro, com gêneros e perfil de gosto" loading="lazy" decoding="async" />
+            <img src="/closecut/assets/screenshots/v1.5/wrap.webp" width="600" height="1304"
+            alt="Resumo visual Wrap com uma seleção de títulos" loading="lazy" decoding="async" />
+          </div>
+        </figure>
+        <div class="section-copy reveal">
+          <p class="eyebrow">Reflita · Insights e Wrap</p>
+          <h2 id="insights-title">Descubra o que marca seu gosto.</h2>
+          <p>Veja em Insights quais gêneros e hábitos se repetem ou revisite os melhores momentos em um Wrap visual.</p>
+          <p class="honest-note">Os Insights aparecem conforme seu histórico cresce. Algumas análises podem surgir a partir de três registros ativos. A Taste Signature exige pelo menos cinco registros ativos e sinais compatíveis suficientes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="marketing-container guide-links" id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">Aproveite melhor a noite de cinema</h2>
+      <div><a href="/closecut/pt-br/movie-journal/" data-grow-event="guide_open" data-grow-location="home-movie-journal">Comece um diário de filmes <span>Escreva sua primeira lembrança em dois minutos.</span></a>
+      <a href="/closecut/pt-br/movie-night/" data-grow-event="guide_open" data-grow-location="home-movie-night">Escolham um filme juntos <span>Uma forma rápida de decidir entre gostos diferentes.</span></a></div>
+      <a class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta data-cta-location="after-experiences">Baixar na App Store</a>
+    </section>
+
+    <section class="privacy-feature" id="privacy" aria-labelledby="privacy-title">
+      <div class="marketing-container privacy-editorial">
+        <div class="section-copy reveal">
+          <p class="eyebrow">Privacidade</p>
+          <h2 id="privacy-title">Privado por padrão.</h2>
+          <p>Suas lembranças pessoais são privadas, a menos que você escolha compartilhá-las com um Círculo.</p>
+          <div class="privacy-cards">
+            <article><strong>Histórico salvo primeiro no dispositivo</strong><span>Os dados pessoais compatíveis são salvos primeiro no dispositivo e podem ser sincronizados pelo Firebase quando disponível.</span></article>
+            <article><strong>Você escolhe o que compartilhar</strong><span>Uma lembrança só é compartilhada quando você escolhe o registro e o Círculo.</span></article>
+            <article><strong>Sem rastreamento publicitário</strong><span>O CloseCut não usa anúncios nem rastreamento para publicidade.</span></article>
+            <article><strong>O controle é seu</strong><span>Gerencie os compartilhamentos, exporte conteúdo compatível, saia ou solicite a exclusão da conta pelo app.</span></article>
+          </div>
+          <div class="text-links"><a href="/closecut/privacy/" hreflang="en-US" data-analytics="privacy-link"
+              data-analytics-location="privacy-section-en">Política de privacidade (inglês)</a><a href="/closecut/privacy/es/" hreflang="es-MX" lang="es"
+              data-analytics="privacy-link" data-analytics-location="privacy-section-es">Política de privacidade (espanhol)</a><a href="/closecut/terms/" hreflang="en-US">Termos de uso (inglês)</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="also-section marketing-container" aria-labelledby="also-title">
+      <div class="also-inner reveal">
+        <p class="eyebrow">Também no CloseCut</p>
+        <h2 id="also-title">Mais recursos para explorar</h2>
+        <ul class="also-list">
+          <li>Contexto cinematográfico</li>
+          <li>Palpites de premiações</li>
+          <li>Cartões compartilháveis</li>
+          <li>Exportação para o calendário</li>
+        </ul>
+        <div class="release-art release-art-secondary">
+          <img src="/closecut/assets/screenshots/v1.5/awards-duo.webp" width="600" height="853"
+          alt="Composição de premiações com palpites e indicados" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <section class="devices-section marketing-container" aria-labelledby="devices-title">
+      <div class="devices-inner reveal"><p class="eyebrow">Do seu jeito</p>
+        <h2 id="devices-title">Personalize sua experiência.</h2>
+        <p>Use o CloseCut em português do Brasil, inglês ou espanhol do México, no modo Claro, Escuro ou do Sistema.</p>
+        <p>O CloseCut 1.5 adapta as telas do Diário, Biblioteca e Descobrir para iPhone e iPad.</p>
+        <div class="release-art release-art-tablet">
+          <img src="/closecut/assets/screenshots/v1.5/discover-ipad-1000.webp" srcset="/closecut/assets/screenshots/v1.5/discover-ipad-480.webp 480w, /closecut/assets/screenshots/v1.5/discover-ipad-1000.webp 1000w" sizes="(max-width: 620px) 88vw, 460px" width="1000" height="1451"
+          alt="Descobrir no iPad, com navegação e listas de pôsteres" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <section class="testflight-section" id="app-store" aria-labelledby="app-store-title">
+      <div class="marketing-container testflight-inner reveal"><img
+          src="/images/CloseCut/final%20icon%20closecut.webp" alt="Ícone do CloseCut" width="88" height="88"
+          loading="lazy" />
+        <p class="eyebrow" data-release-final-eyebrow>Na App Store</p>
+        <h2 id="app-store-title" data-release-final-title>Faça do seu histórico algo que vale lembrar.</h2>
+        <p data-release-final-body>Comece seu diário privado de filmes e séries.</p><a
+          class="button button-primary" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta data-cta-location="final-cta">Baixar na App Store</a>
+      </div>
+    </section>
+
+    <section class="faq-section marketing-container" aria-labelledby="faq-title">
+      <div class="faq-inner reveal">
+        <p class="eyebrow">Dúvidas comuns</p>
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <div class="faq-list">
+          <details><summary class="faq-toggle" data-qa="app-store">O CloseCut está disponível na App Store?</summary>
+            <div class="faq-body" data-release-faq>Sim. O CloseCut está disponível na App Store.</div>
+          </details>
+          <details><summary class="faq-toggle" data-qa="social">O que um Círculo pode ver?</summary>
+            <div class="faq-body">Somente o conteúdo compartilhado com aquele Círculo e suas atividades. Participar não dá acesso ao Diário privado.</div>
+          </details>
+          <details><summary class="faq-toggle" data-qa="ai">O CloseCut usa IA para recomendar?</summary>
+            <div class="faq-body">Não. O QuickPick usa sinais explicáveis do seu histórico com base em regras.</div>
+          </details>
+          <details><summary class="faq-toggle" data-qa="streaming">O CloseCut mostra onde assistir a um filme ou série?</summary>
+            <div class="faq-body">Não. O CloseCut usa o TMDB para os dados de cada título, mas não indica em quais plataformas ele está disponível.</div>
+          </details>
+          <details><summary class="faq-toggle" data-qa="devices">Quais dispositivos e idiomas são compatíveis?</summary>
+            <div class="faq-body">O CloseCut está disponível em português do Brasil, inglês e espanhol do México. Consulte a App Store para ver os dispositivos compatíveis.</div>
+          </details>
+          <details><summary class="faq-toggle" data-qa="quickpick">Quando posso usar o QuickPick?</summary>
+            <div class="faq-body">O QuickPick precisa de pelo menos três registros elegíveis e fica mais útil conforme seu histórico cresce.</div>
+          </details>
+          <details><summary class="faq-toggle" data-qa="insights">Quando os Insights aparecem?</summary>
+            <div class="faq-body">Algumas análises aparecem após vários registros ativos. A Taste Signature exige pelo menos cinco e sinais compatíveis suficientes.</div>
+          </details>
+          <details><summary class="faq-toggle" data-qa="battle">O Battle é multijogador?</summary>
+            <div class="faq-body">Não. O Pass &amp; Play funciona em um só dispositivo, e as escolhas do Círculo usam o contexto compartilhado. Não é multijogador remoto.</div>
+          </details>
+          <details><summary class="faq-toggle" data-qa="export">O CloseCut permite exportar ou compartilhar conteúdo?</summary>
+            <div class="faq-body">Você pode compartilhar cartões pelo menu do iOS e exportar planos compatíveis para um calendário. O serviço escolhido trata o conteúdo exportado conforme suas próprias políticas.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  <div class="marketing-container reader-prose"><section aria-labelledby="website-privacy">
+      <h2 id="website-privacy">Privacidade do site</h2>
+      <p>O site do CloseCut e o portfólio não usam análise de tráfego nem cookies de análise. Parâmetros de campanha e textos da atividade “Sua primeira lembrança de um filme” não são enviados a um provedor de análise. O GitHub Pages hospeda estas páginas e pode processar dados de conexão, como o endereço IP, para fornecer e proteger o site. Provedores de fontes e ícones recebem dados de conexão ao fornecer esses recursos. Ao abrir links para outros serviços, aplicam-se as políticas deles.</p>
+    </section></div>
   </main>
-  <footer class="marketing-footer"><nav class="marketing-container journey-nav" aria-label="CloseCut"><a href="../privacy/">Privacidade (em inglês)</a><a href="../terms/">Termos (em inglês)</a><a href="../support/">Suporte (em inglês)</a></nav></footer>
-  <script src="../closecut.js"></script>
+  <footer class="marketing-footer">
+    <div class="marketing-container footer-grid">
+      <div>
+        <a class="brand" href="/closecut/pt-br/"><img src="/images/CloseCut/final%20icon%20closecut.webp" alt="" width="36" height="36" loading="lazy" /><span>CloseCut</span></a>
+        <p>Um diário privado de filmes e séries, criado de forma independente.</p>
+      </div>
+      <nav aria-label="Links do produto">
+        <a href="#features">Recursos</a><a href="#guides">Guias</a><a href="/closecut/pt-br/library/">Biblioteca</a><a href="/closecut/pt-br/support/">Suporte</a>
+        <a href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-release-cta>Baixar na App Store</a>
+      </nav>
+      <nav aria-label="Links legais">
+        <a href="#website-privacy">Privacidade do site</a><a href="/closecut/privacy/" hreflang="en-US">Política do app (inglês)</a><a href="/closecut/terms/" hreflang="en-US">Termos (inglês)</a><a href="/" hreflang="en-US">Portfólio</a>
+      </nav>
+      <div class="tmdb-attribution">
+        <a href="https://www.themoviedb.org/"><img src="/closecut/assets/TMDBLogo.png" alt="The Movie Database" width="147" height="83" loading="lazy" /></a>
+        <p>Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> Azul Grisel Ramirez Kuri</p>
+    </div>
+  </footer>
+  <script src="/closecut/closecut.js"></script>
 </body>
 </html>
