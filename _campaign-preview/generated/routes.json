@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "publishable": false,
+  "origin": "https://www.azulrk.com",
+  "routes": [
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/campestre/001/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/campestre/001/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/campestre/001/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "001",
+        "locationId": "campestre",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/campestre/002/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/campestre/002/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/campestre/002/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "002",
+        "locationId": "campestre",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/campestre/003/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/campestre/003/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/campestre/003/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "003",
+        "locationId": "campestre",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/campestre/004/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/campestre/004/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/campestre/004/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "004",
+        "locationId": "campestre",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/campestre/005/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/campestre/005/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/campestre/005/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "005",
+        "locationId": "campestre",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/campestre/006/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/campestre/006/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/campestre/006/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "006",
+        "locationId": "campestre",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/centro/001/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/centro/001/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/centro/001/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "001",
+        "locationId": "centro",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/centro/002/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/centro/002/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/centro/002/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "002",
+        "locationId": "centro",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/centro/003/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/centro/003/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/centro/003/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "003",
+        "locationId": "centro",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/centro/004/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/centro/004/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/centro/004/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "004",
+        "locationId": "centro",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/centro/005/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/centro/005/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/centro/005/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "005",
+        "locationId": "centro",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "qr",
+      "route": "/closecut/coffee-and-credits/centro/006/",
+      "url": "https://www.azulrk.com/closecut/coffee-and-credits/centro/006/",
+      "previewPath": "/_campaign-preview/generated/closecut/coffee-and-credits/centro/006/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft",
+      "entryPoint": {
+        "campaignId": "coffee-and-credits",
+        "editionId": "006",
+        "locationId": "centro",
+        "channel": "qr"
+      }
+    },
+    {
+      "kind": "landing",
+      "route": "/closecut/es/coffee-and-credits/",
+      "url": "https://www.azulrk.com/closecut/es/coffee-and-credits/",
+      "previewPath": "/_campaign-preview/generated/closecut/es/coffee-and-credits/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft"
+    },
+    {
+      "kind": "experience",
+      "route": "/closecut/es/coffee-and-credits/experiencia/",
+      "url": "https://www.azulrk.com/closecut/es/coffee-and-credits/experiencia/",
+      "previewPath": "/_campaign-preview/generated/closecut/es/coffee-and-credits/experiencia/",
+      "campaignId": "coffee-and-credits",
+      "status": "draft"
+    },
+    {
+      "kind": "partner",
+      "route": "/closecut/es/collaborations/samperios/",
+      "url": "https://www.azulrk.com/closecut/es/collaborations/samperios/",
+      "previewPath": "/_campaign-preview/generated/closecut/es/collaborations/samperios/",
+      "partnerId": "samperios",
+      "campaignIds": [
+        "coffee-and-credits"
+      ]
+    }
+  ],
+  "homepagePreview": {
+    "locale": "es-MX",
+    "source": "/closecut/es/",
+    "previewPath": "/_campaign-preview/generated/homepage/es/"
+  }
+}

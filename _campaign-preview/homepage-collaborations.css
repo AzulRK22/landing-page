@@ -1,0 +1,130 @@
+.cc-home-collaborations {
+  padding-block: clamp(2.8rem, 7vw, 6rem);
+}
+
+.cc-home-heading {
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.cc-home-heading h2 {
+  margin: 0 0 .55rem;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  letter-spacing: -.045em;
+}
+
+.cc-home-feature {
+  --cc-home-ink: #382820;
+  --cc-home-paper: #f4ebdd;
+  --cream: var(--cc-home-ink);
+  display: grid;
+  align-items: center;
+  gap: 1.3rem clamp(2rem, 5vw, 4rem);
+  background: var(--cc-home-paper);
+  color: var(--cc-home-ink);
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.cc-home-feature + .cc-home-feature {
+  margin-top: 1rem;
+}
+
+.cc-home-feature p {
+  color: inherit;
+}
+
+.cc-home-feature h3 {
+  font-size: clamp(2rem, 5.8vw, 4.2rem);
+  letter-spacing: -.05em;
+  margin: .25rem 0 .5rem;
+  overflow-wrap: anywhere;
+}
+
+.cc-home-state {
+  font-size: .82rem;
+  margin-bottom: .2rem;
+}
+
+.cc-home-tagline {
+  font-weight: 500;
+  font-size: clamp(1.02rem, 2vw, 1.28rem);
+}
+
+.cc-home-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .75rem;
+  margin: 1rem 0;
+}
+
+.cc-home-marks img {
+  width: min(42%, 8rem);
+  height: auto;
+}
+
+.cc-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem 1rem;
+}
+
+.cc-home-links a {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.cc-home-links .cc-home-primary {
+  color: var(--cc-home-paper);
+  background: var(--cc-home-ink);
+  text-decoration: none;
+  font-weight: 500;
+  padding: .55rem .8rem;
+}
+
+.cc-home-links a:focus-visible {
+  outline: 2px solid var(--cc-home-ink);
+  outline-offset: 4px;
+}
+
+.cc-home-tickets {
+  min-width: 0;
+  display: grid;
+  gap: .25rem;
+  padding: clamp(.7rem, 3vw, 1.7rem);
+  background: var(--cc-home-ink);
+}
+
+.cc-home-tickets > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .7rem;
+  align-items: center;
+  padding: .65rem;
+  border-inline-end: 6px double var(--cc-home-ink);
+  background: var(--cc-home-ticket);
+  overflow-wrap: anywhere;
+}
+
+.cc-home-tickets > span:nth-child(2) {
+  margin-inline-start: 4%;
+}
+
+.cc-home-tickets > span:nth-child(3) {
+  margin-inline-end: 6%;
+}
+
+.cc-home-tickets strong {
+  font: 700 clamp(.95rem, 3vw, 1.35rem) var(--font-display);
+}
+
+@media (min-width: 46rem) {
+  .cc-home-feature {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}

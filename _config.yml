@@ -1,0 +1,13 @@
+# Draft previews are local work products, never part of the Pages output.
+exclude:
+  - _campaign-preview
+  - closecut/campaigns
+  - _campaign-services
+  - .dev.vars*
+  - .env*
+  - .wrangler
+  - wrangler.local.toml
+  - scripts/coffee-and-credits-*.mjs
+  - scripts/generate-closecut-campaigns*.mjs
+  - scripts/check-pages-artifact.mjs
+  - docs/coffee-and-credits-*.md

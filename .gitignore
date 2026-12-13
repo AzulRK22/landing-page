@@ -2,3 +2,12 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# Private local inputs for Campaign Search.
+.dev.vars*
+.env*
+.wrangler/
+wrangler.local.toml
+
+# Local campaign databases and operator exports (never published).
+_campaign-services/metrics/.local/

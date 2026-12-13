@@ -1,0 +1,76 @@
+{
+  "partner": {
+    "id": "samperios",
+    "slug": "samperios",
+    "name": "Samperio’s Coffee Shops",
+    "shortName": "Samperio’s",
+    "editorial": {
+      "approved": false
+    },
+    "officialLinks": {
+      "instagram": "https://www.instagram.com/samperioscs/"
+    }
+  },
+  "campaign": {
+    "id": "coffee-and-credits",
+    "slug": "coffee-and-credits",
+    "name": "Coffee & Credits",
+    "tagline": "Un café. Una película. Un recuerdo.",
+    "partnerId": "samperios",
+    "status": "draft",
+    "locale": "es-MX",
+    "localePath": "es",
+    "ticket": {
+      "volume": "VOL. 01",
+      "wordmarks": {
+        "partner": {"src": "/_campaign-preview/assets/brand/samperios.png", "alt": "Samperio’s Coffee Shops", "width": 275, "height": 65},
+        "closecut": {"src": "/_campaign-preview/assets/brand/closecut.png", "alt": "CloseCut Movie Journal", "width": 300, "height": 108}
+      }
+    },
+    "landing": {
+      "social": {
+        "title": "Coffee & Credits — Samperio’s × CloseCut",
+        "description": "Un café. Una película. Un recuerdo. Seis preguntas para recordar historias, en colaboración con Samperio’s Coffee Shops."
+      },
+      "eyebrow": "Colaboración 001 · México",
+      "opening": "Algunas películas forman parte de nuestra historia. Algunas historias comienzan con un café.",
+      "story": [
+        "El café nos invita a detenernos, conversar y compartir. Las películas nos acompañan, nos transforman y nos recuerdan momentos de nuestra vida.",
+        "Coffee & Credits conecta estos dos rituales mediante una colección de preguntas cinematográficas y pequeños recuerdos que podemos conservar."
+      ],
+      "steps": ["Disfruta tu café.", "Elige una pregunta.", "Recuerda una película.", "Conserva tu historia."],
+      "closing": "Hay historias que merecen quedarse contigo.",
+      "appStoreUrl": "https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB"
+    },
+    "brand": {
+      "wordmark": "CloseCut",
+      "descriptor": "MOVIE JOURNAL",
+      "wordmarkFont": "Syne",
+      "wordmarkWeight": 700,
+      "descriptorFont": "DM Sans",
+      "descriptorWeight": 500
+    },
+    "palette": {
+      "espresso": "#382820",
+      "cream": "#F4EBDD",
+      "nostalgia": "#EDE0CD",
+      "comfort": "#DCE5D8",
+      "connection": "#EBD9E3",
+      "identity": "#DED4EF",
+      "discovery": "#D9E2EC",
+      "together": "#EAD7C9"
+    }
+  },
+  "editions": [
+    {"id": "001", "name": "NOSTALGIA", "question": "¿Qué película volverías a ver por primera vez?", "intent": "remember", "color": "nostalgia", "experience": {"welcome":"Piensa en una historia que te gustaría experimentar de nuevo.","reflectionPrompt":"¿Qué hizo especial esa primera vez?","reflectionPlaceholder":"Recuerdo que…","result":"Una historia que volvería a vivir."}},
+    {"id": "002", "name": "COMFORT", "question": "¿Qué película se siente como estar en casa?", "intent": "remember", "color": "comfort", "experience": {"welcome":"Hay películas que siempre nos hacen sentir un poco mejor.","reflectionPrompt":"¿Qué te hace sentir esa película?","reflectionPlaceholder":"Me hace sentir…","result":"Una historia a la que siempre regreso."}},
+    {"id": "003", "name": "CONNECTION", "question": "¿Qué película te recuerda a alguien?", "intent": "remember", "color": "connection", "experience": {"welcome":"A veces una película nos acerca a una persona, incluso a la distancia.","reflectionPrompt":"¿Qué recuerdo te trae?","reflectionPlaceholder":"Esta película me recuerda…","result":"Una historia que me conecta."}},
+    {"id": "004", "name": "IDENTITY", "question": "¿Qué película cambió tu manera de ver la vida?", "intent": "remember", "color": "identity", "experience": {"welcome":"Algunas historias terminan en la pantalla, pero continúan en nosotros.","reflectionPrompt":"¿Qué cambió para ti?","reflectionPlaceholder":"Después de verla…","result":"Una historia que dejó huella."}},
+    {"id": "005", "name": "DISCOVERY", "question": "¿Qué película tienes pendiente desde hace años?", "intent": "watchlist", "color": "discovery", "experience": {"welcome":"Quizá sea momento de darle una oportunidad a esa historia.","reflectionPrompt":"¿Por qué te gustaría verla?","reflectionPlaceholder":"Siempre he querido verla porque…","result":"Una historia por descubrir."}},
+    {"id": "006", "name": "TOGETHER", "question": "¿Qué película verías con la persona que está frente a ti?", "intent": "together", "color": "together", "experience": {"welcome":"Elige una historia para disfrutar en compañía.","reflectionPrompt":"¿Por qué elegirías esa película?","reflectionPlaceholder":"Me gustaría compartirla porque…","result":"Una historia para compartir."}}
+  ],
+  "locations": [
+    {"id": "centro", "partnerId": "samperios", "status": "provisional"},
+    {"id": "campestre", "partnerId": "samperios", "status": "provisional"}
+  ]
+}
