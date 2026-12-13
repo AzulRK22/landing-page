@@ -7,6 +7,14 @@
     "editorial": {
       "approved": false
     },
+    "profileStory": {
+      "eyebrow": "Colaborador 001 · Hidalgo, México",
+      "headline": "Mucho más que una taza de café.",
+      "lede": "Café de especialidad, conversaciones y una comunidad que comparte la curiosidad por descubrir nuevas experiencias.",
+      "people": "Samperio’s forma parte de la cultura cafetera de Hidalgo. En sus barras, preparar café es también una manera de recibir a alguien: hay tiempo para preguntar por el grano, conversar y volver a encontrarse. En diciembre de 2025 se presentó su segunda barra, en la avenida Madero de Pachuca.",
+      "coffee": "Detrás de la taza hay decisiones que empiezan con el origen del grano y siguen con la selección y la preparación. En 2025 se documentó su trabajo con granos de Chiapas, Nayarit y Veracruz. Los métodos manuales ofrecen otra forma de acercarse al café: atender al aroma, al ritmo del vertido y a cómo cambia el sabor mientras se enfría.",
+      "community": "En 2024 Samperio’s participó en la segunda edición del Pasaporte del Café Hidalgo. La iniciativa proponía recorrer barras de la región, probar su café y registrar cada visita con un sello: una invitación a mirar la escena local taza por taza."
+    },
     "officialLinks": {
       "instagram": "https://www.instagram.com/samperioscs/"
     }
@@ -70,7 +78,31 @@
     {"id": "006", "name": "TOGETHER", "question": "¿Qué película verías con la persona que está frente a ti?", "intent": "together", "color": "together", "experience": {"welcome":"Elige una historia para disfrutar en compañía.","reflectionPrompt":"¿Por qué elegirías esa película?","reflectionPlaceholder":"Me gustaría compartirla porque…","result":"Una historia para compartir."}}
   ],
   "locations": [
-    {"id": "centro", "partnerId": "samperios", "status": "provisional"},
-    {"id": "campestre", "partnerId": "samperios", "status": "provisional"}
+    {
+      "id": "centro",
+      "partnerId": "samperios",
+      "status": "provisional",
+      "preliminary": {
+        "name": "Samperio’s Coffee Shop · Madero",
+        "address": "Av. Francisco I. Madero 203A, Centro, Pachuca de Soto, C.P. 42000, Hidalgo, México",
+        "hours": "Lunes a sábado: 08:00–13:00 y 17:00–23:00. Domingo: pendiente de confirmación.",
+        "releaseAddress": "Av. Francisco I. Madero 203A, Centro, Pachuca de Soto, Hidalgo.",
+        "googlePlaceId": "ChIJhQvrUwAJ0YURxG-zS0CSMTU",
+        "directionsUrl": "https://maps.app.goo.gl/ebksBnu1Royq5AUMA"
+      }
+    },
+    {
+      "id": "campestre",
+      "partnerId": "samperios",
+      "status": "provisional",
+      "preliminary": {
+        "name": "Samperio’s Coffee Shop · Campestre",
+        "address": "Av. del Encino 1502, Campestre Villas del Álamo, C.P. 42184, Hidalgo, México. Municipio pendiente de confirmación.",
+        "hours": "Lunes a viernes: 07:00–13:00 y 17:00–23:00. Sábado: 08:00–13:00 y 17:00–23:00. Domingo: cerrado.",
+        "releaseAddress": "Av. del Encino 1502, Campestre Villas del Álamo, Hidalgo.",
+        "googlePlaceId": "ChIJmysvmmyn0YURIpm6_HpsipA",
+        "directionsUrl": "https://maps.app.goo.gl/GyfgnGR6KtaSLDcq5"
+      }
+    }
   ]
 }

@@ -1,13 +1,14 @@
-import { escapeHtml as html } from "./partner-profile.mjs";
+import { escapeHtml as html, locationDirections, preliminaryLocation, preliminaryLocationCopy } from "./partner-profile.mjs";
 
 function ticketMark(mark, label) {
   return mark ? `<img src="${html(mark.src)}" alt="${html(mark.alt)}" width="${mark.width}" height="${mark.height}">` : html(label);
 }
 
-export function renderExperience(config, routes, point = null) {
+export function renderExperience(config, routes, point = null, { preview = false } = {}) {
   const { campaign, partner, editions, locations } = config;
   const initial = point && editions.find(edition => edition.id === point.editionId);
-  const location = point && locations.find(item => item.id === point.locationId && item.status === "verified");
+  const location = point && locations.find(item => item.id === point.locationId);
+  const preliminary = location && preliminaryLocation(location, preview);
   const selected = initial ? [initial] : editions;
   const brand = {
     partner: partner.name,
@@ -35,7 +36,7 @@ export function renderExperience(config, routes, point = null) {
       </div>
     </header>
     <main class="ccx-shell" id="experience-main" tabindex="-1">
-      <p class="ccx-preview">Vista previa · No publicar</p>
+      ${preview ? '<p class="ccx-preview">Vista previa · No publicar</p>' : ""}
       <div id="ccx-announcement" class="ccx-visually-hidden" role="status" aria-live="polite"></div>
       <div id="ccx-fallback">
         <p>Para crear un boleto en esta vista previa, activa JavaScript. Puedes leer las preguntas y conocer la colaboración sin activarlo.</p>
@@ -62,7 +63,7 @@ export function renderExperience(config, routes, point = null) {
           <h2 id="ccx-movie-heading" data-focus tabindex="-1">¿En qué película pensaste?</h2>
           <section id="ccx-search-panel" class="ccx-search-panel" aria-labelledby="ccx-search-heading" hidden>
             <h3 id="ccx-search-heading">Busca por título</h3>
-            <p class="ccx-hint" id="ccx-search-mock" hidden>Catálogo simulado · Los resultados de este preview son sintéticos.</p>
+            <p class="ccx-hint" id="ccx-search-mock" hidden>${preview ? "Catálogo simulado · Los resultados de este preview son sintéticos." : ""}</p>
             <form id="ccx-search-form" autocomplete="off" novalidate>
               <label for="ccx-search-term">Título para buscar</label>
               <div class="ccx-search-controls">
@@ -158,7 +159,11 @@ export function renderExperience(config, routes, point = null) {
               <h3 id="ccx-discover-partner">${html(brand.partner)}</h3>
               <p>Esta experiencia nació alrededor de una taza de café.</p>
               <a href="${destination}" data-metric-event="partner_profile_clicked">Conoce Samperio’s</a>
-              ${location?.details.directionsUrl ? `<a href="${html(location.details.directionsUrl)}" data-metric-event="partner_directions_clicked" data-metric-destination="${html(location.id)}">Cómo llegar a ${html(location.details.name)}</a>` : ""}
+              ${preliminary ? `<div data-preview-only>
+                <p><strong>${html(preliminary.name)}</strong></p>
+                ${preliminaryLocationCopy(preliminary)}
+                ${locationDirections(location, preliminary)}
+              </div>` : location?.status === "verified" ? locationDirections(location, location.details) : ""}
             </section>
           </div>
         </section>

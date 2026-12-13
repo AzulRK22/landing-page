@@ -8,7 +8,7 @@
 /** @typedef {{welcome: string, reflectionPrompt: string, reflectionPlaceholder: string, result: string}} EditionExperience */
 /** @typedef {{id: string, name: string, question: string, intent: 'remember'|'watchlist'|'together', color: string, experience: EditionExperience}} Edition */
 /** @typedef {{name: string, address?: string, hours?: string, directionsUrl?: string}} LocationDetails */
-/** @typedef {{id: string, partnerId: string, status: 'provisional'|'verified', details?: LocationDetails}} Location */
+/** @typedef {{id: string, partnerId: string, status: 'provisional'|'verified', details?: LocationDetails, preliminary?: LocationDetails & {googlePlaceId: string}}} Location */
 /** @typedef {{campaignId: string, editionId: string, locationId: string, channel: 'qr'}} EntryPoint */
 /** @typedef {{partner: Partner, campaign: Campaign, editions: Edition[], locations: Location[]}} CampaignConfig */
 
@@ -96,7 +96,7 @@ export function validateConfig(config) {
       if (mark === undefined) continue;
       requireObject(mark, "ticket wordmark");
       requireValue(typeof mark.src === "string"
-        && /^\/_campaign-preview\/assets\/brand\/[a-z0-9_-]+\.png$/.test(mark.src), "Invalid ticket wordmark path");
+        && /^\/(?:_campaign-preview|closecut\/assets\/coffee-and-credits)\/assets\/brand\/[a-z0-9_-]+\.png$/.test(mark.src), "Invalid ticket wordmark path");
       requireText(mark.alt, "ticket wordmark alt");
       requireValue([mark.width, mark.height].every(value => Number.isSafeInteger(value) && value > 0), "Invalid ticket wordmark dimensions");
     }
@@ -137,6 +137,12 @@ export function validateConfig(config) {
     requireValue(typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color), "Invalid palette color");
   }
 
+  if (partner.profileStory !== undefined) {
+    requireObject(partner.profileStory, "partner profile story");
+    for (const key of ["eyebrow", "headline", "lede", "people", "coffee", "community"]) {
+      requireText(partner.profileStory[key], `partner profile ${key}`);
+    }
+  }
   requireObject(partner.officialLinks, "partner links");
   for (const [label, destination] of Object.entries(partner.officialLinks)) {
     requireHttps(destination, `partner destination: ${label}`);
@@ -161,6 +167,14 @@ export function validateConfig(config) {
     requireValue(["provisional", "verified"].includes(location.status), "Invalid location status");
     requireValue(campaign.status === "draft" || location.status === "verified", "A non-draft campaign cannot use provisional locations");
     if (location.status === "verified") requireObject(location.details, "verified location details");
+    if (location.preliminary !== undefined) {
+      requireValue(campaign.status === "draft" && location.status === "provisional", "Preliminary location is draft only");
+      const preliminary = location.preliminary;
+      requireObject(preliminary, "preliminary location");
+      for (const key of ["name", "address", "hours"]) requireText(preliminary[key], `preliminary location ${key}`);
+      requireValue(typeof preliminary.googlePlaceId === "string" && /^ChIJ[A-Za-z0-9_-]+$/.test(preliminary.googlePlaceId), "Invalid Google Place ID");
+      requireValue(typeof preliminary.directionsUrl === "string" && /^https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+$/.test(preliminary.directionsUrl), "Invalid preliminary Maps link");
+    }
     if (location.details !== undefined) {
       requireObject(location.details, "location details");
       requireText(location.details.name, "location name");

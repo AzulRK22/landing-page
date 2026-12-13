@@ -28,7 +28,12 @@ test("all twelve physical pages bind their exact edition and location without UR
     assert.equal(edition.id, entry.editionId);
     assert.ok(page.includes('id="ccx-question" data-focus tabindex="-1">' + edition.question));
     assert.match(page, /activa JavaScript/);
-    assert.doesNotMatch(page, /Cómo llegar a/);
+    const branch = config.locations.find(location => location.id === entry.locationId);
+    const otherBranch = config.locations.find(location => location.id !== entry.locationId);
+    assert.ok(page.includes(branch.preliminary.directionsUrl));
+    assert.ok(page.includes(branch.preliminary.name));
+    assert.ok(page.includes("pendientes de aprobación del propietario"));
+    assert.ok(!page.includes(otherBranch.preliminary.directionsUrl));
   }
 });
 
@@ -101,6 +106,7 @@ test("optional reflection can be skipped without truncating or retaining a priva
 test("template escapes framed JSON and exposes only approved directions", () => {
   const changed = structuredClone(config);
   changed.editions[0].experience.welcome = "</script><img src=x onerror=alert(1)>";
+  delete changed.locations[0].preliminary;
   changed.locations[0] = { ...changed.locations[0], status: "verified",
     details: { name: "Local & café", directionsUrl: "https://example.org/map?a=1&b=2" } };
   const output = buildPreview([changed]);

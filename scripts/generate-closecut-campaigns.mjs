@@ -13,27 +13,28 @@ const previewPrefix = "/_campaign-preview/generated";
 const defaultPreviewRoot = path.join(repo, previewPrefix);
 const officialOrigin = "https://www.azulrk.com";
 
-function renderPage(locale, title, description, canonical, body, layout, metadata, socialImage) {
+function renderPage(locale, title, description, canonical, body, layout, metadata, socialImage, preview) {
   const style = {
     partner: { body: "partner-page", file: "partner-profile.css" },
     landing: { body: "cc-campaign", file: "campaign-landing.css" },
     experience: { body: "cc-experience", file: "experience/experience.css" },
   }[layout];
-  const metricCampaign = layout === "landing" ? metadata.campaignId
+  const assetRoot = preview ? "/_campaign-preview" : "/closecut/assets/coffee-and-credits";
+  const metricCampaign = !preview ? null : layout === "landing" ? metadata.campaignId
     : layout === "partner" && metadata.campaignIds?.length === 1 ? metadata.campaignIds[0] : null;
   return `<!doctype html>
 <html lang="${escapeHtml(locale)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="${preview || layout === "experience" ? "noindex, nofollow" : "index, follow"}">
   ${layout === "experience" ? `<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; script-src 'self'; base-uri 'none'; object-src 'none'">
-  <script type="module" src="/_campaign-preview/experience/experience.mjs"></script>
+  <script type="module" src="${assetRoot}/experience/experience.mjs"></script>
   ` : ""}${metricCampaign ? `<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; script-src 'self'; base-uri 'none'; object-src 'none'">
   <script type="module" src="/_campaign-preview/metrics/page.mjs"></script>
   ` : ""}<title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <link rel="canonical" href="${escapeHtml(canonical)}">${layout === "landing" ? `
+  <link rel="canonical" href="${escapeHtml(canonical)}">${layout === "partner" ? '\n  <link rel="icon" href="/images/CloseCut/final%20icon%20closecut.webp" type="image/webp">' : ""}${["landing", "partner"].includes(layout) ? `
   <meta property="og:type" content="website">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
@@ -49,7 +50,7 @@ function renderPage(locale, title, description, canonical, body, layout, metadat
   <meta name="twitter:image" content="${officialOrigin + escapeHtml(socialImage.src)}">
   <meta name="twitter:image:alt" content="${escapeHtml(socialImage.alt)}">` : ""}` : ""}${style ? `
   <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/_campaign-preview/${style.file}">` : ""}
+  <link rel="stylesheet" href="${assetRoot}/${style.file}">` : ""}
 </head>
 <body${style ? ` class="${style.body}"` : ""}${metricCampaign ? ` data-metric-campaign="${escapeHtml(metricCampaign)}" data-metric-channel="${layout === "landing" ? "editorial" : "partner"}"` : ""}>
   ${style ? body : `<main>
@@ -61,7 +62,9 @@ function renderPage(locale, title, description, canonical, body, layout, metadat
 `;
 }
 
-export function buildPreview(configs) {
+export function buildPreview(configs, { preview = true } = {}) {
+  const prefix = preview ? previewPrefix : "";
+  const homeFor = campaign => preview && campaign.locale === "es-MX" ? previewPrefix + homepagePreviewPath : `/closecut/${campaign.localePath}/`;
   const files = new Map();
   const entries = [];
 
@@ -69,8 +72,8 @@ export function buildPreview(configs) {
     const file = `${route.slice(1)}index.html`;
     if (files.has(file)) throw new Error(`Duplicate route: ${route}`);
     const url = officialOrigin + route;
-    files.set(file, renderPage(locale, title, description, url, body, layout, metadata, socialImage));
-    entries.push({ kind, route, url, previewPath: previewPrefix + route, ...metadata });
+    files.set(file, renderPage(locale, title, description, url, body, layout, metadata, socialImage, preview));
+    entries.push({ kind, route, url, ...(preview && { previewPath: previewPrefix + route }), ...metadata });
   }
 
   const campaignIds = new Set();
@@ -87,13 +90,14 @@ export function buildPreview(configs) {
     const metadata = { campaignId: campaign.id, status: campaign.status };
     const experience = `${editorial}experiencia/`;
     const landingBody = campaign.landing ? renderCampaignLanding(config, {
-      home: `/closecut/${campaign.localePath}/`,
-      profile: previewPrefix + profile,
-      experience: previewPrefix + experience,
-    }, { preview: true }) : `${heading}
+      home: homeFor(campaign),
+      profile: prefix + profile,
+      production: !preview,
+      experience: prefix + experience,
+    }, { preview }) : `${heading}
     <p>${escapeHtml(campaign.tagline)}</p>
-    <p><a href="${previewPrefix + profile}">${escapeHtml(partner.name)}</a></p>
-    <p><a href="${previewPrefix + experience}">Ver la colección</a></p>`;
+    <p><a href="${prefix + profile}">${escapeHtml(partner.name)}</a></p>
+    <p><a href="${prefix + experience}">Ver la colección</a></p>`;
     const social = campaign.landing?.social;
     if (social?.image && !fs.statSync(path.join(repo, social.image.src), { throwIfNoEntry: false })?.isFile()) {
       throw new Error("Configured campaign social image is missing");
@@ -105,9 +109,9 @@ export function buildPreview(configs) {
       throw new Error(`Conflicting partner profile: ${profile}`);
     }
     const sharedProfile = existing ?? { partner, locale: campaign.locale, brand: campaign.brand,
-      home: `/closecut/${campaign.localePath}/`, locations: new Map(), campaigns: [] };
+      home: homeFor(campaign), locations: new Map(), campaigns: [], wordmark: campaign.ticket?.wordmarks.partner, closecutMark: campaign.ticket?.wordmarks.closecut, editions, palette: campaign.palette };
     sharedProfile.campaigns.push({ id: campaign.id, name: campaign.name, tagline: campaign.tagline,
-      status: campaign.status, href: editorial, previewHref: previewPrefix + editorial });
+      status: campaign.status, href: editorial, previewHref: prefix + editorial });
     for (const location of locations) {
       const previous = sharedProfile.locations.get(location.id);
       if (previous && !isDeepStrictEqual(previous, location)) {
@@ -117,39 +121,42 @@ export function buildPreview(configs) {
     }
     profiles.set(profile, sharedProfile);
     const experienceRoutes = {
-      home: `/closecut/${campaign.localePath}/`,
-      profile: previewPrefix + profile,
-      landing: previewPrefix + editorial,
-      collection: previewPrefix + editorial + (campaign.landing ? "#coleccion" : ""),
+      home: homeFor(campaign),
+      profile: prefix + profile,
+      landing: prefix + editorial,
+      collection: prefix + editorial + (campaign.landing ? "#coleccion" : ""),
     };
     addRoute(campaign.locale, "experience", experience, campaign.name, campaign.tagline,
-      renderExperience(config, experienceRoutes), metadata, "experience");
+      renderExperience(config, experienceRoutes, null, { preview }), metadata, "experience");
 
     for (const location of locations) {
       for (const edition of editions) {
         /** @type {import("../closecut/campaigns/contracts.mjs").EntryPoint} */
         const point = { campaignId: campaign.id, editionId: edition.id, locationId: location.id, channel: "qr" };
         addRoute(campaign.locale, "qr", `/closecut/${campaign.slug}/${location.id}/${edition.id}/`, edition.name, campaign.tagline,
-          renderExperience(config, experienceRoutes, point), { ...metadata, entryPoint: point }, "experience");
+          renderExperience(config, experienceRoutes, point, { preview }), { ...metadata, entryPoint: point }, "experience");
       }
     }
   }
   for (const [route, profile] of profiles) {
     const { partner, locale, campaigns, locations } = profile;
     addRoute(locale, "partner", route, `${partner.name} — Colaboraciones CloseCut`,
-      `Conoce a ${partner.name} y su colaboración con CloseCut Movie Journal.`,
-      renderPartnerProfile({ ...profile, locations: [...locations.values()] }, { preview: true }),
-      { partnerId: partner.id, campaignIds: campaigns.map(campaign => campaign.id) }, "partner");
+      partner.profileStory?.lede ?? `Conoce a ${partner.name} y su colaboración con CloseCut Movie Journal.`,
+      renderPartnerProfile({ ...profile, locations: [...locations.values()] }, { preview }),
+      { partnerId: partner.id, campaignIds: campaigns.map(campaign => campaign.id) }, "partner", partner.profileStory && !preview ? {
+        src: "/closecut/assets/coffee-and-credits/assets/samperios/equipo-768.webp",
+        alt: "Tres integrantes de Samperio’s conversan en la entrada de la cafetería.", width: 768, height: 1152,
+      } : undefined);
   }
 
   entries.sort((left, right) => left.route < right.route ? -1 : 1);
-  const homepage = renderHomepagePreview(fs.readFileSync(path.join(repo, "closecut/es/index.html"), "utf8"), configs);
+  const homepage = renderHomepagePreview(fs.readFileSync(path.join(repo, "closecut/es/index.html"), "utf8"), configs, { preview });
   const homepagePreview = homepage ? {
     locale: "es-MX", source: "/closecut/es/", previewPath: previewPrefix + homepagePreviewPath,
   } : undefined;
-  if (homepage) files.set(homepagePreviewPath.slice(1) + "index.html", homepage);
-  files.set("routes.json", JSON.stringify({ version: 1, publishable: false, origin: officialOrigin,
-    routes: entries, ...(homepagePreview && { homepagePreview }) }, null, 2) + "\n");
+  if (homepage) files.set(preview ? homepagePreviewPath.slice(1) + "index.html" : "closecut/es/index.html", homepage);
+  files.set("routes.json", JSON.stringify({ version: 1, publishable: !preview, origin: officialOrigin,
+    routes: entries, ...(preview && homepagePreview && { homepagePreview }) }, null, 2) + "\n");
   return files;
 }
 

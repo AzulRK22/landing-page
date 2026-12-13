@@ -50,7 +50,8 @@ El índice de revisión en Mac es http://127.0.0.1:8777/. Solo sirve el espejo q
 | A · Base | Generador, aislamiento draft, páginas públicas intactas y flags deshabilitados | Passed |
 | A · Base | Experiencia manual, fallback y doce PNG en Chrome macOS | Passed |
 | A · Base | QA iPhone y Android; evidencias de descarga y compartir en HTTPS | Pending |
-| A · Base | Aprobaciones editoriales, fotografías/wordmarks, ubicaciones, links y metadatos finales | Pending |
+| A · Base | Autorización general de Samperio’s y delegación creativa, técnica y de producto, confirmadas por la responsable de CloseCut | Passed |
+| A · Base | Revisión creativa por CloseCut; derechos de uso de recursos, datos objetivos, ubicaciones, links y metadatos finales | Pending |
 | A · Base | Autorización para publicar y revisión de cambios de estado y canónicas | Pending |
 | A · Base | Activar GA4, TMDB o métricas para poder lanzar manualmente | Not applicable |
 | B · TMDB | Contrato, mock y fallback; cierre por falta de autorización/secretos/controles | Passed |
@@ -61,4 +62,4 @@ El índice de revisión en Mac es http://127.0.0.1:8777/. Solo sirve el espejo q
 | D · Físico | Validar sucursales, aprobar artes, escanear pruebas impresas y verificar destinos finales | Pending |
 | A–D | Controles RC1 que deban marcarse Failed | Not applicable |
 
-M7B sugerido, no iniciado: QA móvil con evidencia y revisión de marca/ubicaciones, luego decisión explícita de publicación de base. TMDB y métricas conservan sus gates independientes y el trabajo físico sigue bloqueado hasta que se aprueben destinos y artes.
+M7B sugerido, no iniciado: QA móvil con evidencia y revisión creativa por CloseCut y verificación de ubicaciones, luego decisión explícita de publicación de base. TMDB y métricas conservan sus gates independientes y el trabajo físico sigue bloqueado hasta que se aprueben destinos y artes.

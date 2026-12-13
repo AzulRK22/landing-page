@@ -55,8 +55,8 @@ export function homepageCollaborations(configs, { locale, preview = false, showA
   </section>`.replace(/^[ \t]+$/gm, "");
 }
 
-export function renderHomepagePreview(source, configs) {
-  const section = homepageCollaborations(configs, { locale: "es-MX", preview: true });
+export function renderHomepagePreview(source, configs, { preview = true } = {}) {
+  const section = homepageCollaborations(configs, { locale: "es-MX", preview });
   if (!section) return null;
   const insertion = /(<\/section>)(\s*<section\b[^>]*\bid="privacy"[^>]*>)/g;
   const guides = /<section\b[^>]*\bid="guides"[^>]*>(?:(?!<\/section>)[\s\S])*<\/section>\s*<section\b[^>]*\bid="privacy"[^>]*>/g;
@@ -64,8 +64,9 @@ export function renderHomepagePreview(source, configs) {
     || !/<meta name="robots" content="[^"]+"\s*\/?>/.test(source) || !source.includes("</head>")) {
     throw new Error("ES-MX homepage preview: expected Guías followed by Privacidad and existing robots metadata");
   }
-  return source
-    .replace(/(<meta name="robots" content=")[^"]+"/, '$1noindex, nofollow"')
-    .replace("</head>", '  <link rel="stylesheet" href="/_campaign-preview/homepage-collaborations.css">\n</head>')
+  const homepage = preview ? source.replace(/(<meta name="robots" content=")[^"]+"/, '$1noindex, nofollow"') : source;
+  const assetRoot = preview ? "/_campaign-preview" : "/closecut/assets/coffee-and-credits";
+  return homepage
+    .replace("</head>", `  <link rel="stylesheet" href="${assetRoot}/homepage-collaborations.css">\n</head>`)
     .replace(insertion, (_, previous, next) => `${previous}\n\n    ${section}${next}`);
 }

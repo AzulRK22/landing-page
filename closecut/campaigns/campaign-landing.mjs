@@ -1,4 +1,4 @@
-import { escapeHtml as html } from "./partner-profile.mjs";
+import { escapeHtml as html, locationDirections, preliminaryLocation, preliminaryLocationCopy } from "./partner-profile.mjs";
 
 export function renderCampaignLanding(config, routes, { preview = false } = {}) {
   const { campaign, partner, editions, locations } = config;
@@ -9,7 +9,7 @@ export function renderCampaignLanding(config, routes, { preview = false } = {}) 
   const partnerName = html(partner.name);
   const profile = html(routes.profile);
   const instagram = partner.officialLinks.instagram;
-  const wordmark = editorial.wordmark;
+  const wordmark = editorial.wordmark ?? (routes.production ? campaign.ticket?.wordmarks.partner : undefined);
   const brandLine = `${html(brand.wordmark)} ${html(brand.descriptor)}`;
   const specimens = editions.slice(0, 3).map(edition =>
     `<div class="cc-specimen" style="--ticket:${palette[edition.color]}">
@@ -20,7 +20,7 @@ export function renderCampaignLanding(config, routes, { preview = false } = {}) 
   const collection = editions.map(edition => {
     const id = html(edition.id);
     const title = html(edition.name);
-    const link = preview
+    const link = preview || routes.production
       ? `<a href="${html(routes.experience)}?edicion=${id}">Explora ${title} <span aria-hidden="true">↗</span></a>` : "";
     return `<li class="cc-ticket" style="--ticket:${palette[edition.color]}">
           <span class="cc-ticket-stub" aria-label="Edición ${id}">${id}</span>
@@ -108,9 +108,15 @@ export function renderCampaignLanding(config, routes, { preview = false } = {}) 
       <section class="cc-shell cc-visit cc-split" aria-labelledby="visit-title">
         <h2 id="visit-title">Visita Samperio’s</h2>
         <div>
-          ${selectedLocations.length ? `<ul>${selectedLocations.map(location => location.status === "verified"
-            ? `<li>${html(location.details.name)}</li>`
-            : `<li data-preview-only>${html(location.id)} <span>· Referencia provisional; nombre, dirección, horarios y mapa por confirmar.</span></li>`).join("\n          ")}</ul>` : ""}
+          ${selectedLocations.length ? `<ul>${selectedLocations.map(location => {
+            if (location.status === "verified") return `<li><strong>${html(location.details.name)}</strong> ${locationDirections(location, location.details)}</li>`;
+            const preliminary = preliminaryLocation(location, preview);
+            return preliminary
+              ? `<li data-preview-only><strong>${html(preliminary.name)}</strong>
+                ${preliminaryLocationCopy(preliminary)}
+                ${locationDirections(location, preliminary)}</li>`
+              : `<li data-preview-only>${html(location.id)} <span>· Referencia provisional; nombre, dirección, horarios y mapa por confirmar.</span></li>`;
+          }).join("\n          ")}</ul>` : ""}
           <a href="${profile}" data-metric-event="partner_profile_clicked">Consulta el perfil y sus sucursales <span aria-hidden="true">↗</span></a>
         </div>
       </section>
@@ -124,6 +130,6 @@ export function renderCampaignLanding(config, routes, { preview = false } = {}) 
     </main>
     <footer class="cc-shell cc-campaign-footer">
       <a href="${html(routes.home)}">${brandLine}</a>
-      <nav aria-label="Acerca de CloseCut"><a href="/closecut/privacy/es/">Privacidad</a><a href="${html(routes.home)}support/">Soporte</a></nav>
+      <nav aria-label="Acerca de CloseCut"><a href="/closecut/privacy/es/">Privacidad</a><a href="/closecut/es/support/">Soporte</a></nav>
     </footer>`.replace(/^[ \t]+$/gm, "");
 }

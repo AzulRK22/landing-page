@@ -115,7 +115,9 @@ test("draft output cannot target public paths and Pages explicitly excludes prev
 });
 
 test("profile preview keeps verified links and metadata while identifying missing optional fields", () => {
-  const files = buildPreview([source]);
+  const generic = structuredClone(source);
+  delete generic.partner.profileStory;
+  const files = buildPreview([generic]);
   const profile = files.get("closecut/es/collaborations/samperios/index.html");
   assert.match(profile, /<h1[^>]*>Samperio’s Coffee Shops<\/h1>/);
   assert.match(profile, /<main id="partner-main"/);
@@ -125,8 +127,9 @@ test("profile preview keeps verified links and metadata while identifying missin
   assert.match(profile, /href="https:\/\/www\.instagram\.com\/samperioscs\/"/);
   assert.match(profile, /data-preview-only/);
   assert.match(profile, /href="\/_campaign-preview\/generated\/closecut\/es\/coffee-and-credits\/"/);
-  assert.doesNotMatch(profile, /<img\b|<a[^>]*>Cómo llegar/);
-  const noOptionalFields = structuredClone(source);
+  assert.doesNotMatch(profile, /partner-photo-image/);
+  assert.match(profile, /Cómo llegar a Samperio’s Coffee Shop · Madero/);
+  const noOptionalFields = structuredClone(generic);
   delete noOptionalFields.partner.editorial;
   assert.equal(buildPreview([noOptionalFields]).get("closecut/es/collaborations/samperios/index.html"), profile);
 });
@@ -142,9 +145,11 @@ test("unapproved commercial and editorial data is not shown even in preview", ()
 
 test("approved editorial fields and verified location render as escaped text and controlled links", () => {
   const config = structuredClone(source);
+  delete config.partner.profileStory;
   config.partner.editorial = { approved: true, history: "<script>alert('historia')</script>",
     foundingYear: 2000, specialty: 'Café & "películas"',
     photo: { src: "/closecut/assets/example.webp", alt: 'Foto "aprobada"', width: 1200, height: 800 } };
+  delete config.locations[0].preliminary;
   config.locations[0].status = "verified";
   config.locations[0].details = { name: "Local & cine", directionsUrl: "https://example.org/map?a=1&b=2" };
   const profile = buildPreview([config]).get("closecut/es/collaborations/samperios/index.html");
@@ -162,7 +167,7 @@ test("approved editorial fields and verified location render as escaped text and
 
 test("non-preview editorial body cannot include placeholders, provisional details or draft CTAs", () => {
   const html = renderPartnerProfile({
-    partner: source.partner, brand: source.campaign.brand, locations: source.locations, home: "/closecut/es/",
+    partner: { ...source.partner, profileStory: undefined }, brand: source.campaign.brand, locations: source.locations, home: "/closecut/es/",
     campaigns: [{ ...source.campaign, href: "/closecut/es/coffee-and-credits/", previewHref: "/_campaign-preview/draft/" }],
   });
   assert.match(html, /Samperio’s Coffee Shops/);
@@ -201,6 +206,8 @@ test("landing omits unapproved details and removes preview-only copy and links o
   config.partner.editorial.introduction = "Relato no autorizado";
   config.partner.editorial.specialty = "Propuesta no autorizada";
   config.locations[0].details = { name: "Sucursal sin confirmar", address: "Dirección no autorizada" };
+  delete config.locations[0].preliminary;
+  delete config.locations[1].preliminary;
   config.locations[1].status = "verified";
   config.locations[1].details = { name: "Sucursal aprobada", address: "Consultar en el perfil" };
   const routes = { home: "/closecut/es/", profile: "/closecut/es/collaborations/samperios/",
@@ -222,4 +229,24 @@ test("landing escapes configured copy and rejects unsafe store destinations", ()
     /&lt;script&gt;alert\(&quot;hola&quot;\)&lt;\/script&gt; &amp; café/);
   config.campaign.landing.appStoreUrl = "https://apps.apple.com.example.com/";
   assert.throws(() => buildPreview([config]), /Invalid App Store host/);
+});
+
+test("preliminary Maps links are restricted to draft previews", () => {
+  const config = structuredClone(source);
+  const routes = { home: "/closecut/es/", profile: "/closecut/es/collaborations/samperios/" };
+  const files = buildPreview([config]);
+  const landing = files.get("closecut/es/coffee-and-credits/index.html");
+  const profile = files.get("closecut/es/collaborations/samperios/index.html");
+  const nonPreview = renderCampaignLanding(config, routes);
+  for (const { preliminary } of config.locations) {
+    for (const page of [landing, profile]) {
+      assert.ok(page.includes(preliminary.name));
+      assert.ok(page.includes(preliminary.directionsUrl));
+      assert.ok(page.includes("Horario reportado"));
+    }
+    assert.ok(!nonPreview.includes(preliminary.name));
+    assert.ok(!nonPreview.includes(preliminary.directionsUrl));
+  }
+  config.locations[0].preliminary.directionsUrl = "https://example.org/unreviewed";
+  assert.throws(() => buildPreview([config]), /Invalid preliminary Maps link/);
 });
