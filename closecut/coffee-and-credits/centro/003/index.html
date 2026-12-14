@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; script-src 'self'; base-uri 'none'; object-src 'none'">
+  <script type="module" src="/closecut/assets/coffee-and-credits/experience/experience.mjs"></script>
+  <title>CONNECTION</title>
+  <meta name="description" content="Un café. Una película. Un recuerdo.">
+  <link rel="canonical" href="https://www.azulrk.com/closecut/coffee-and-credits/centro/003/">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/closecut/assets/coffee-and-credits/experience/experience.css">
+</head>
+<body class="cc-experience">
+  <a class="ccx-skip" href="#experience-main">Saltar al contenido</a>
+    <header class="ccx-header">
+      <div class="ccx-shell ccx-header-row">
+        <a href="/closecut/es/coffee-and-credits/">Coffee &amp; Credits</a>
+        <a href="/closecut/es/collaborations/samperios/" data-metric-event="partner_profile_clicked">Samperio’s</a>
+      </div>
+    </header>
+    <main class="ccx-shell" id="experience-main" tabindex="-1">
+
+      <div id="ccx-announcement" class="ccx-visually-hidden" role="status" aria-live="polite"></div>
+      <div id="ccx-fallback">
+        <p>Para crear un boleto en esta vista previa, activa JavaScript. Puedes leer las preguntas y conocer la colaboración sin activarlo.</p>
+      </div>
+
+
+      <div id="ccx-flow">
+        <p class="ccx-edition" id="ccx-edition">003 · CONNECTION</p>
+        <p class="ccx-progress" id="ccx-progress" hidden>Acto I · Recuerda · Paso 1 de 4</p>
+        <section class="ccx-step" data-step="invitation" aria-labelledby="ccx-question">
+          <h1 class="ccx-hero-title" id="ccx-question" data-focus tabindex="-1">¿Qué película te recuerda a alguien?</h1>
+          <p id="ccx-welcome">A veces una película nos acerca a una persona, incluso a la distancia.</p>
+          <button type="button" data-action="start" hidden>Tengo una película en mente</button>
+          <p class="ccx-signature">Samperio’s Coffee Shops × CloseCut MOVIE JOURNAL</p>
+        </section>
+        <section class="ccx-step" data-step="movie" aria-labelledby="ccx-movie-heading" hidden>
+          <h2 id="ccx-movie-heading" data-focus tabindex="-1">¿En qué película pensaste?</h2>
+          <section id="ccx-search-panel" class="ccx-search-panel" aria-labelledby="ccx-search-heading" hidden>
+            <h3 id="ccx-search-heading">Busca por título</h3>
+            <p class="ccx-hint" id="ccx-search-mock" hidden></p>
+            <form id="ccx-search-form" autocomplete="off" novalidate>
+              <label for="ccx-search-term">Título para buscar</label>
+              <div class="ccx-search-controls">
+                <input type="search" id="ccx-search-term" aria-describedby="ccx-search-help" enterkeyhint="search">
+                <button type="submit">Buscar</button>
+              </div>
+              <p class="ccx-hint" id="ccx-search-help">Solo se usa el término de este campo. También puedes escribir el título manualmente abajo.</p>
+            </form>
+            <p id="ccx-search-status" class="ccx-hint" role="status" aria-live="polite"></p>
+            <ul id="ccx-search-results" class="ccx-search-results" aria-label="Resultados de películas"></ul>
+            <button id="ccx-search-retry" type="button" hidden>Reintentar búsqueda</button>
+            <p id="ccx-search-attribution" class="ccx-hint" hidden></p>
+          </section>
+          <form id="ccx-movie-form" autocomplete="off" novalidate>
+            <div class="ccx-field">
+              <label for="ccx-title">Título de la película</label>
+              <input id="ccx-title" aria-describedby="ccx-title-hint ccx-title-error" required>
+              <p id="ccx-title-hint" class="ccx-hint">Hasta 120 caracteres.</p>
+              <p id="ccx-title-error" class="ccx-error" hidden></p>
+            </div>
+            <div class="ccx-field ccx-year">
+              <label for="ccx-year">Año <span>(opcional)</span></label>
+              <input id="ccx-year" inputmode="numeric" aria-describedby="ccx-year-error">
+              <p id="ccx-year-error" class="ccx-error" hidden></p>
+            </div>
+            <div class="ccx-actions"><button type="submit">Continuar</button><button type="button" data-action="back">Volver</button></div>
+          </form>
+        </section>
+        <section class="ccx-step" data-step="reflection" aria-labelledby="ccx-reflection-heading" hidden>
+          <h2 id="ccx-reflection-heading" data-focus tabindex="-1">Tu película, tu historia</h2>
+          <p id="ccx-selected-movie" class="ccx-movie-name"></p>
+          <form id="ccx-reflection-form" autocomplete="off" novalidate>
+            <div class="ccx-field">
+              <label for="ccx-reflection"><span id="ccx-reflection-prompt"></span> <span>(opcional)</span></label>
+              <textarea id="ccx-reflection" rows="5" aria-describedby="ccx-reflection-counter ccx-privacy ccx-reflection-error"></textarea>
+              <p id="ccx-reflection-counter" class="ccx-hint">0 de 280 caracteres</p>
+              <p id="ccx-privacy" class="ccx-hint">Tu reflexión permanece en este dispositivo durante la experiencia. Usamos memoria temporal, no almacenamiento local: se elimina al salir o recargar. Evita escribir datos que identifiquen a otras personas.</p>
+              <p id="ccx-reflection-error" class="ccx-error" hidden></p>
+            </div>
+            <div class="ccx-actions">
+              <button type="submit">Crear mi boleto</button>
+              <button type="button" data-action="skip">Continuar sin reflexión</button>
+              <button type="button" data-action="back">Volver</button>
+            </div>
+          </form>
+        </section>
+        <section class="ccx-step" data-step="ticket" aria-labelledby="ccx-ticket-heading" hidden>
+          <h2 id="ccx-ticket-heading" data-focus tabindex="-1">Tu boleto</h2>
+          <div id="ccx-export" hidden>
+            <fieldset class="ccx-formats">
+              <legend>Formato del boleto</legend>
+              <label><input type="radio" name="ticket-format" value="story" checked> Stories <span>9:16</span></label>
+              <label><input type="radio" name="ticket-format" value="portrait"> Portrait <span>4:5</span></label>
+            </fieldset>
+            <label class="ccx-export-privacy" id="ccx-export-privacy" hidden>
+              <input id="ccx-include-reflection" type="checkbox"> Incluir mi reflexión personal
+            </label>
+            <p id="ccx-export-status" class="ccx-hint" role="status" aria-live="polite" tabindex="-1"></p>
+            <button id="ccx-export-retry" type="button" hidden>Reintentar imagen</button>
+            <img id="ccx-export-image" class="ccx-export-image" alt="" hidden>
+          </div>
+          <details id="ccx-readable-ticket" class="ccx-readable-ticket" open>
+            <summary>Leer contenido del boleto</summary>
+            <article class="ccx-ticket" aria-labelledby="ccx-ticket-title">
+            <div class="ccx-ticket-header"><strong>Coffee &amp; Credits</strong><span>VOL. 01 <span id="ccx-ticket-edition"></span></span></div>
+            <div class="ccx-ticket-body">
+              <p class="ccx-result" id="ccx-result"></p>
+              <h3 id="ccx-ticket-title"></h3>
+              <p id="ccx-ticket-year" hidden></p>
+              <blockquote id="ccx-ticket-reflection" hidden></blockquote>
+            </div>
+            <footer class="ccx-ticket-signature">
+              <p>Un café. Una película. Un recuerdo.</p>
+              <div class="ccx-ticket-marks"><img src="/closecut/assets/coffee-and-credits/assets/brand/samperios.png" alt="Samperio’s Coffee Shops" width="275" height="65"> <span aria-hidden="true">×</span> <img src="/closecut/assets/coffee-and-credits/assets/brand/closecut.png" alt="CloseCut Movie Journal" width="300" height="108"></div>
+            </footer>
+            </article>
+          </details>
+          <div class="ccx-actions ccx-export-actions" id="ccx-export-actions" hidden>
+            <a id="ccx-download" class="ccx-download" download>Descargar mi boleto</a>
+            <button id="ccx-share" type="button" hidden>Compartir boleto</button>
+            <a id="ccx-open" target="_blank" rel="noopener">Abrir imagen PNG</a>
+          </div>
+          <p id="ccx-share-fallback" class="ccx-hint" hidden>Descarga o abre la imagen para compartirla después desde tu dispositivo.</p>
+          <div class="ccx-actions"><button type="button" data-action="back">Editar mi boleto</button></div>
+          <div class="ccx-discover">
+            <section aria-labelledby="ccx-discover-app">
+              <h3 id="ccx-discover-app">CloseCut</h3>
+              <p>Un lugar para las películas que han formado parte de tu vida.</p>
+              <p id="ccx-platform" hidden>CloseCut está disponible en la App Store para iOS. Puedes usar esta experiencia web sin instalar la app.</p>
+              <a id="ccx-app-link" href="https://apps.apple.com/mx/app/closecut-journal/id6786807402?l=en-GB" data-home="/closecut/es/" data-metric-event="app_store_clicked">Descubre CloseCut en App Store</a>
+            </section>
+            <section aria-labelledby="ccx-discover-partner">
+              <h3 id="ccx-discover-partner">Samperio’s Coffee Shops</h3>
+              <p>Esta experiencia nació alrededor de una taza de café.</p>
+              <a href="/closecut/es/collaborations/samperios/" data-metric-event="partner_profile_clicked">Conoce Samperio’s</a>
+              <a href="https://maps.app.goo.gl/ebksBnu1Royq5AUMA" data-metric-event="partner_directions_clicked" data-metric-destination="centro">Cómo llegar a Samperio’s Coffee Shop · Madero</a>
+            </section>
+          </div>
+        </section>
+        <div class="ccx-draft" id="ccx-draft" hidden>
+          <details id="ccx-draft-menu">
+            <summary>Opciones de mi borrador</summary>
+            <p>Estas acciones borran la película y la reflexión de esta experiencia.</p>
+            <div class="ccx-actions">
+              <button type="button" data-action="restart">Reiniciar</button>
+              <button type="button" data-action="delete">Eliminar borrador</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </main>
+    <footer class="ccx-shell ccx-footer">
+      <a href="/closecut/es/coffee-and-credits/#coleccion">Volver a la colección</a>
+      <a href="/closecut/es/collaborations/samperios/" data-metric-event="partner_profile_clicked">Perfil de Samperio’s</a>
+    </footer>
+    <script type="application/json" id="ccx-config">{"campaign":{"id":"coffee-and-credits","name":"Coffee & Credits","tagline":"Un café. Una película. Un recuerdo.","volume":"VOL. 01","palette":{"espresso":"#382820","cream":"#F4EBDD"}},"brand":{"partner":"Samperio’s Coffee Shops","closecut":"CloseCut MOVIE JOURNAL","partnerWordmark":{"src":"/closecut/assets/coffee-and-credits/assets/brand/samperios.png","alt":"Samperio’s Coffee Shops","width":275,"height":65},"closecutWordmark":{"src":"/closecut/assets/coffee-and-credits/assets/brand/closecut.png","alt":"CloseCut Movie Journal","width":300,"height":108}},"editions":[{"id":"003","name":"CONNECTION","question":"¿Qué película te recuerda a alguien?","intent":"remember","color":"#EBD9E3","experience":{"welcome":"A veces una película nos acerca a una persona, incluso a la distancia.","reflectionPrompt":"¿Qué recuerdo te trae?","reflectionPlaceholder":"Esta película me recuerda…","result":"Una historia que me conecta."}}],"entry":{"campaignId":"coffee-and-credits","editionId":"003","locationId":"centro","channel":"qr"}}</script>
+</body>
+</html>
