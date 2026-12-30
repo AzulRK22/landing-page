@@ -1,8 +1,8 @@
 {
   "duolingo": {
     "profileUrl": "https://www.duolingo.com/profile/AzulRK",
-    "streak": 725,
-    "totalXp": 206720,
+    "streak": 726,
+    "totalXp": 206750,
     "languages": [
       {
         "title": "French",
@@ -29,6 +29,6 @@
         "xp": 13
       }
     ],
-    "snapshotDate": "2026-12-29T15:50:15.616Z"
+    "snapshotDate": "2026-12-30T15:16:18.855Z"
   }
 }
